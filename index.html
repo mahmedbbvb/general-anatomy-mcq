@@ -4304,7 +4304,7 @@ window.APP_DATA = {
     });
   }
 
-  function optionButtons(container, q, chosen, onPick) {
+  function optionButtons(container, q, chosen, onPick, live) {
     container.innerHTML = '';
     q.o.forEach(function (text, k) {
       var b = document.createElement('button');
@@ -4318,7 +4318,7 @@ window.APP_DATA = {
       tx.textContent = text;
       b.appendChild(lab);
       b.appendChild(tx);
-      if (chosen !== undefined) {
+      if (chosen !== undefined && !live) {
         b.disabled = true;
         if (k === q.a) b.classList.add('correct');
         else if (k === chosen) b.classList.add('wrong');
@@ -4374,8 +4374,8 @@ window.APP_DATA = {
     el.basmaText.textContent = show ? q.bs : '';
   }
 
-  function pick(q, k) {
-    if (state.answers[q.id] !== undefined) return;
+  function pick(q, k, retry) {
+    if (state.answers[q.id] !== undefined && !retry) return;
     state.answers[q.id] = k;
     save();
     if (state.view === 'bsm') renderBsm(); else renderQuiz();
@@ -4422,10 +4422,10 @@ window.APP_DATA = {
       card.appendChild(h);
       var opts = document.createElement('div');
       opts.className = 'options';
-      optionButtons(opts, q, state.answers[q.id], function (k) { pick(q, k); });
+      optionButtons(opts, q, state.answers[q.id], function (k) { pick(q, k, true); }, true);
       card.appendChild(opts);
       var fb = document.createElement('p');
-      fb.className = 'feedback bad';
+      fb.className = 'feedback no';
       fb.textContent = 'الصح: ' + q.o[q.a];
       card.appendChild(fb);
       var ex = document.createElement('p');
