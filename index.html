@@ -1,0 +1,4487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>مراجعة التشريح العام · أسئلة MCQ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D8%AA%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#111827; --muted:#6b7280; --line:#dfe3ea;
+  --accent:#0f766e; --accent-ink:#ffffff;
+  --ok-bg:#dcfce7; --ok-line:#16a34a; --ok-ink:#14532d;
+  --no-bg:#fee2e2; --no-line:#dc2626; --no-ink:#7f1d1d;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+}
+h1,h2,p{margin:0}
+button{font-family:inherit}
+
+.topbar{
+  position:sticky; top:0; z-index:20;
+  background:rgba(255,255,255,.97);
+  border-bottom:1px solid var(--line);
+  padding:10px 12px 8px;
+  backdrop-filter:saturate(1.2) blur(6px);
+}
+.topbar-row{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.brand{flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis}
+.tabs{flex:0 0 auto; margin-inline-start:auto}
+.brand{font-size:14.5px; font-weight:700; color:var(--accent); white-space:nowrap}
+.tabs{display:flex; gap:5px}
+.tab{
+  border:1px solid var(--line); background:#fff; color:#374151;
+  border-radius:999px; padding:6px 10px; font-size:12.5px; font-weight:600;
+  display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+}
+.tab.is-active{background:var(--accent); border-color:var(--accent); color:#fff}
+.badge{
+  background:#e5e7eb; color:#374151; border-radius:999px;
+  min-width:18px; padding:0 5px; font-size:11px; line-height:18px; text-align:center;
+}
+.tab.is-active .badge{background:rgba(255,255,255,.25); color:#fff}
+.meta{display:flex; align-items:center; justify-content:space-between; margin-top:8px; font-size:13px; font-weight:600}
+.muted{color:var(--muted); font-weight:500}
+.progress{height:5px; background:#e5e7eb; border-radius:999px; margin-top:6px; overflow:hidden}
+.progress-fill{height:100%; width:0; background:var(--accent); border-radius:999px; transition:width .2s ease}
+
+main{padding:12px 12px calc(116px + env(safe-area-inset-bottom)); max-width:640px; margin:0 auto}
+
+@media (max-width:359px){
+  .brand{font-size:13px}
+  .tab{font-size:11.5px; padding:5px 7px; gap:4px}
+  .badge{min-width:16px; font-size:10px; line-height:16px; padding:0 4px}
+}
+
+/* ---------- home ---------- */
+.home-head{margin:2px 2px 12px}
+.home-head h2{font-size:18px; margin-bottom:3px}
+.home-head p{font-size:13px}
+.lectures{display:grid; gap:10px}
+.lec{
+  background:#fff; border:1px solid var(--line); border-radius:16px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04); overflow:hidden;
+}
+.lec-main{
+  display:grid; gap:7px; width:100%; padding:14px 14px 13px;
+  background:none; border:0; text-align:start; cursor:pointer; color:inherit;
+}
+.lec-main:active{background:#f9fafb}
+.lec-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.lec-title{font-size:15px; font-weight:700; color:var(--ink); flex:1 1 auto}
+.lec-title bdi{unicode-bidi:isolate}
+.lec-count{
+  font-size:11.5px; font-weight:700; color:var(--muted);
+  background:#f3f4f6; border-radius:999px; padding:3px 8px; white-space:nowrap;
+}
+.lec-sub{font-size:12px; color:var(--muted); direction:ltr; text-align:right}
+.lec-note{font-size:11.5px; color:#4b5563; background:#f7f8fa; border:1px solid #e6e9ee; border-radius:10px; padding:7px 9px; line-height:1.55}
+.lec-note.warn{color:#92400e; background:#fffbeb; border-color:#fde68a}
+.lec-bar{height:6px; background:#eef1f5; border-radius:999px; overflow:hidden; margin-top:2px}
+.lec-bar i{display:block; height:100%; background:var(--accent); border-radius:999px}
+.lec-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:600}
+.lec-progress{color:var(--muted)}
+.lec-go{color:var(--accent)}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 2px 9px}
+.qchip{
+  font-size:11.5px; font-weight:700; color:#374151; background:#eef1f5;
+  border:1px solid #e2e6ec; border-radius:999px; padding:3px 9px; direction:ltr;
+}
+.qchip.lec{background:#ecfdf5; border-color:#a7f3d0; color:#0f766e}
+.qchip.derived{background:#fffbeb; border-color:#fde68a; color:#92400e}
+.qcard{
+  margin:0 0 12px; background:#fff; border:1px solid var(--line);
+  border-radius:16px; padding:14px 15px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04);
+}
+.qtext{
+  direction:ltr; text-align:left; font-size:16px; line-height:1.5;
+  font-weight:600; color:#111827; overflow-wrap:break-word;
+}
+.qtext sub{font-size:.72em}
+.options{display:grid; gap:9px}
+.opt{
+  direction:ltr; text-align:left;
+  width:100%; padding:13px 15px; min-height:52px;
+  border:1.5px solid var(--line); border-radius:13px; background:#fff;
+  font-size:15.5px; line-height:1.4; color:#1f2937; font-weight:500;
+  transition:background .12s ease,border-color .12s ease;
+  cursor:pointer;
+}
+.opt:active{transform:scale(.995)}
+.opt .ol{font-weight:700; color:var(--muted); margin-inline-end:6px}
+.opt .ot{unicode-bidi:isolate; overflow-wrap:break-word}
+.opt sub{font-size:.72em}
+.opt.correct{background:var(--ok-bg); border-color:var(--ok-line); color:var(--ok-ink); font-weight:700}
+.opt.correct .ol{color:var(--ok-ink)}
+.opt.wrong{background:var(--no-bg); border-color:var(--no-line); color:var(--no-ink); font-weight:700}
+.opt.wrong .ol{color:var(--no-ink)}
+.opt[disabled]{cursor:default}
+.feedback{margin-top:12px; font-size:14.5px; font-weight:600; min-height:22px; line-height:1.5; overflow-wrap:break-word}
+.feedback.ok{color:#15803d}
+.feedback.no{color:#b91c1c}
+.feedback .en{unicode-bidi:isolate; direction:ltr; display:inline-block}
+.qnote{
+  margin-top:10px; font-size:12.5px; line-height:1.6; color:#92400e;
+  background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:9px 11px;
+}
+.qnote .en{unicode-bidi:isolate; direction:ltr}
+.qnote sub{font-size:.72em}
+.pagefoot{margin-top:24px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap}
+.foot-btn{
+  display:inline-flex; align-items:center; gap:7px;
+  border:1px solid var(--line); background:#fff; color:#374151;
+  border-radius:999px; padding:10px 15px; font-size:14px; font-weight:600;
+  box-shadow:0 1px 2px rgba(16,24,40,.05); min-height:40px;
+}
+.foot-btn svg{width:17px; height:17px; flex:none}
+.foot-btn.danger{color:#b91c1c; border-color:#fca5a5; background:#fff}
+
+/* ---------- mistakes ---------- */
+.mistakes-head{margin-bottom:10px}
+.mistakes-head h2{font-size:18px; margin-bottom:4px}
+.mistakes-head p{font-size:13px}
+.filters{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.chip{
+  border:1px solid var(--line); background:#fff; color:#374151;
+  border-radius:999px; padding:6px 11px; font-size:12.5px; font-weight:600;
+}
+.chip.is-active{background:var(--accent); border-color:var(--accent); color:#fff}
+.mistakes-list{display:grid; gap:12px}
+.m-group{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  font-size:13.5px; font-weight:700; color:var(--accent); margin:6px 2px 0;
+}
+.m-group span{font-size:12px; font-weight:600; color:var(--muted)}
+.m-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 13px}
+.m-body{display:grid; gap:5px}
+.m-title{font-size:12px; font-weight:700; color:var(--muted)}
+.m-title bdi{unicode-bidi:isolate; direction:ltr}
+.m-q{direction:ltr; text-align:left; font-size:14px; color:#1f2937; line-height:1.45; font-weight:600; margin:2px 0 3px; overflow-wrap:break-word}
+.m-q sub{font-size:.72em}
+.m-chosen{font-size:13.5px; color:#b91c1c; line-height:1.45; overflow-wrap:break-word}
+.m-right{font-size:13.5px; color:#15803d; font-weight:600; line-height:1.45; overflow-wrap:break-word}
+.m-chosen .en,.m-right .en{unicode-bidi:isolate; direction:ltr; display:inline-block}
+.m-chosen sub,.m-right sub{font-size:.72em}
+.m-jump{
+  justify-self:start; margin-top:7px; border:1px solid var(--accent);
+  background:#ecfdf5; color:var(--accent); font-size:13px; font-weight:700;
+  border-radius:10px; padding:8px 12px;
+}
+.empty{color:var(--muted); text-align:center; padding:28px 10px; font-size:14.5px; line-height:1.6}
+
+/* ---------- nav ---------- */
+.navbar{
+  position:fixed; inset-inline:0; bottom:0; z-index:20;
+  display:grid; grid-template-columns:1fr 1fr; gap:10px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:#fff; border-top:1px solid var(--line);
+  box-shadow:0 -2px 10px rgba(16,24,40,.06);
+  max-width:640px; margin:0 auto;
+}
+.nav-btn{
+  padding:14px 10px; border-radius:13px; border:1.5px solid var(--line);
+  background:#fff; font-size:16px; font-weight:700; color:#374151;
+}
+.nav-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.nav-btn:disabled{opacity:.4}
+.nav-btn.danger{background:#dc2626; border-color:#dc2626; color:#fff}
+
+/* ---------- modals ---------- */
+.modal{
+  position:fixed; inset:0; z-index:40; background:rgba(17,24,39,.45);
+  display:flex; align-items:center; justify-content:center; padding:20px;
+}
+.modal-card{
+  background:#fff; border-radius:18px; padding:18px; width:100%; max-width:340px;
+  box-shadow:0 12px 40px rgba(0,0,0,.25);
+}
+.modal-card h2{font-size:17px; margin-bottom:8px}
+.modal-card p{font-size:14px; color:#4b5563; line-height:1.5}
+.modal-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px}
+.toast{
+  position:fixed; inset-inline:0; bottom:86px; z-index:50;
+  margin:0 auto; width:max-content; max-width:90%;
+  background:#111827; color:#fff; font-size:13.5px; font-weight:600;
+  padding:10px 16px; border-radius:999px;
+}
+body.is-locked{overflow:hidden}
+.intro-modal{background:rgba(17,24,39,.55); z-index:45; padding:18px}
+.intro-card{
+  font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  max-width:340px; padding:20px 18px 18px; max-height:calc(100vh - 36px);
+  overflow-y:auto; border-radius:20px;
+}
+.intro-warn{display:flex; justify-content:center; margin:0 0 10px}
+.intro-warn svg{display:block}
+.intro-card h2{font-size:17px; color:#374151; font-weight:700; margin-bottom:12px; text-align:center}
+.intro-card .intro-line{font-size:14.5px; line-height:1.65; color:#4b5563; margin:0 0 9px}
+.intro-card .intro-line:last-of-type{margin-bottom:0}
+.intro-card .intro-highlight{
+  margin:15px 0 17px; padding:13px 10px; border-radius:13px;
+  background:#fffbeb; color:#92400e; border:1px solid #fde68a;
+  font-size:20px; font-weight:800; line-height:1.55; text-align:center;
+  letter-spacing:.2px;
+}
+.intro-card .intro-highlight .saw{height:1.4em; width:auto; vertical-align:-0.2em; margin-inline-start:3px}
+.intro-ok{width:100%; padding:14px 10px; font-size:15.5px; border-radius:13px}
+.about-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px}
+.about-actions .nav-btn{font-size:14px; padding:13px 8px}
+
+/* ---------- link back to the subject hub ---------- */
+.foot-btn.hub{color:var(--accent); border-color:#a7f3d0; background:#ecfdf5; text-decoration:none}
+.foot-btn.hub:active{background:#d1fae5}
+
+.study{display:grid; gap:10px; margin-top:10px}
+.study-card{background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:11px 12px}
+.study-title{font-size:12.5px; font-weight:800; color:#0f766e; margin-bottom:8px; display:flex; align-items:center; gap:6px}
+.study-title::before{content:""; width:7px; height:7px; border-radius:50%; background:#0f766e; flex:none}
+.terms{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+.terms li{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; font-size:14px; line-height:1.45; padding:5px 8px; border-radius:9px; background:#f8fafc}
+.term-en{font-weight:700; color:#0f172a; letter-spacing:.1px}
+.term-eq{color:#9ca3af; font-weight:600}
+.term-ar{color:#134e4a; font-weight:600}
+.explain-card{background:#f0fdfa; border-color:#99f6e4}
+.explain-text{font-size:14.5px; line-height:1.7; color:#134e4a; margin:0; font-weight:500}
+.m-terms{font-size:12.5px; color:#0f172a; background:#f8fafc; border-radius:8px; padding:6px 8px; line-height:1.6}
+.m-explain{font-size:12.5px; color:#134e4a; background:#f0fdfa; border-radius:8px; padding:6px 8px; line-height:1.6}
+
+/* General Anatomy site additions on top of the shared study-app styles */
+.brandbox{display:flex; flex-direction:column; gap:2px; min-width:0}
+.credit{
+  font-size:12px; font-weight:700; color:rgba(255,255,255,.85);
+  direction:ltr; text-align:right; letter-spacing:.2px;
+}
+.chip{
+  border:1px solid var(--line); background:#fff; color:#374151;
+  border-radius:999px; padding:7px 11px; font-size:12.5px; font-weight:600;
+  min-height:34px;
+}
+.chip.on{background:#0f766e; border-color:#0f766e; color:#fff}
+.opt .opt-k{
+  display:inline-block; font-weight:800; color:var(--muted);
+  margin-inline-end:8px; min-width:14px;
+}
+.opt .opt-t{unicode-bidi:isolate; overflow-wrap:break-word}
+.opt.correct .opt-k{color:var(--ok-ink)}
+.opt.wrong .opt-k{color:var(--no-ink)}
+.basma-card{background:#f0fdfa; border-color:#99f6e4}
+.basma-card .study-title{color:#0f766e}
+.mistake-card{background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:12px}
+.mistake-card .qtext{font-size:15px; margin-bottom:10px}
+.mistake-card .explain-text{margin-top:8px; font-size:13.5px; color:#374151; line-height:1.6}
+@media (max-width:420px){
+  .brand{font-size:15px}
+  .credit{font-size:11px}
+  .tab{font-size:12.5px; padding:6px 9px}
+  .chip{font-size:11.5px; padding:6px 9px}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brandbox">
+      <h1 class="brand">مراجعة التشريح العام</h1>
+      <p class="credit">Dr.Mohamed Rady</p>
+    </div>
+    <div class="tabs">
+      <button class="tab is-active" id="tabQuiz" type="button">الأسئلة</button>
+      <button class="tab" id="tabBsm" type="button">بصمجة <span class="badge" id="bsmBadge">0</span></button>
+      <button class="tab" id="tabMistakes" type="button">الأخطاء <span class="badge" id="mistakeBadge">0</span></button>
+    </div>
+  </div>
+  <div class="meta">
+    <span id="counter">…</span>
+    <span id="answeredCount" class="muted">…</span>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<main>
+  <section id="quizView">
+    <div class="filters" id="sectionFilters"></div>
+    <div class="qhead">
+      <span class="qchip" id="qChip">Q1</span>
+      <span class="qchip lec" id="qSec">…</span>
+      <span class="qchip derived" id="qSource" hidden>من الملف</span>
+    </div>
+    <div class="qcard">
+      <p class="qtext" id="qText"></p>
+    </div>
+    <div class="options" id="options" role="group" aria-label="الاختيارات"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+
+    <div class="study" id="studyBlock" hidden>
+      <div class="study-card">
+        <div class="study-title">الكلمات المهمة</div>
+        <ul class="terms" id="termsList"></ul>
+      </div>
+      <div class="study-card explain-card">
+        <div class="study-title">الشرح</div>
+        <p class="explain-text" id="explainText"></p>
+      </div>
+      <div class="study-card basma-card" id="basmaCard" hidden>
+        <div class="study-title">البصمة</div>
+        <p class="explain-text" id="basmaText"></p>
+      </div>
+    </div>
+    <div class="pagefoot">
+      <a class="foot-btn hub" href="https://mahmedbbvb.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.9.8h10.2c.5 0 .9-.3.9-.8V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل المواد</span></a>
+      <button id="aboutBtn" type="button" class="foot-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="11.1" y="10.4" width="1.9" height="6.4" rx=".95" fill="currentColor"/><circle cx="12.05" cy="7.7" r="1.15" fill="currentColor"/></svg>
+        <span>عن التطبيق</span>
+      </button>
+      <button id="clearBtn" type="button" class="foot-btn danger">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.4 7V5.2c0-.7.6-1.2 1.2-1.2h2.8c.7 0 1.2.5 1.2 1.2V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.6 7.4l.8 11c.05.7.6 1.2 1.3 1.2h6.6c.7 0 1.25-.5 1.3-1.2l.8-11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>مسح البيانات</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="bsmView" hidden>
+    <div class="mistakes-head">
+      <h2>بصمجة</h2>
+      <p class="muted" id="bsmSummary"></p>
+    </div>
+    <div id="bsmWrap">
+      <div class="qhead">
+        <span class="qchip" id="bChip">Q1</span>
+        <span class="qchip lec" id="bSec">…</span>
+      </div>
+      <div class="qcard"><p class="qtext" id="bText"></p></div>
+      <div class="options" id="bOptions" role="group" aria-label="الاختيارات"></div>
+      <p class="feedback" id="bFeedback" aria-live="polite"></p>
+      <div class="study" id="bStudy" hidden>
+        <div class="study-card basma-card">
+          <div class="study-title">البصمة</div>
+          <p class="explain-text" id="bBasma"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mistakesView" hidden>
+    <div class="mistakes-head">
+      <h2>الأخطاء</h2>
+      <p id="mistakesSummary" class="muted"></p>
+    </div>
+    <div id="mistakesList" class="mistakes-list"></div>
+  </section>
+</main>
+
+<nav class="navbar" id="navbar">
+  <button id="prevBtn" type="button" class="nav-btn">السابق</button>
+  <button id="nextBtn" type="button" class="nav-btn primary">التالي</button>
+</nav>
+
+<div class="modal" id="clearModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">مسح كل البيانات؟</h2>
+    <p>سيتم حذف كل إجاباتك وتقدمك في هذا الجهاز. لا يمكن التراجع عن ذلك.</p>
+    <div class="modal-actions">
+      <button id="cancelClear" type="button" class="nav-btn">إلغاء</button>
+      <button id="confirmClear" type="button" class="nav-btn danger">مسح كل شيء</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="aboutModal" hidden>
+  <div class="modal-card intro-card about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">عن التطبيق</h2>
+    <p class="intro-line">مراجعة التشريح العام (BMS112): 124 سؤال اختيار من متعدد من ملف Revision بتاع الكورس.</p>
+    <p class="intro-line">الإجابات زي ما هي في الملف بالظبط: الصح مكتوب بالأحمر في أول الملف، وباقي الأسئلة عندها مفتاح إجابة في الملف نفسه.</p>
+    <p class="intro-line">تحت كل سؤال بعد ما تجاوب: الكلمات المهمة (English = عربي)، شرح قصير بالمصري، والبصمة بتاعة السؤال.</p>
+    <p class="intro-line">قسم بصمجة فيه الأسئلة اللي إجابتها الصح مش أطول اختيار، عشان تفرق بينها وبين اللي بيتحل بالطول.</p>
+    <p class="intro-line">قسم الأخطاء بينزل منه السؤال أول ما تحله صح. إجاباتك محفوظة على الجهاز ده بس، مفيش حساب ولا سيرفر.</p>
+    <div class="about-actions">
+      <button id="aboutClose" type="button" class="nav-btn primary">تمام</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+window.APP_DATA = {
+"sections": [
+[
+"all",
+"كل الأسئلة"
+],
+[
+"mov",
+"الوضع التشريحي والحركات"
+],
+[
+"skin",
+"الجلد واللفافة"
+],
+[
+"bones",
+"العظام"
+],
+[
+"joints",
+"المفاصل"
+],
+[
+"muscles",
+"العضلات"
+],
+[
+"nervous",
+"الجهاز العصبي"
+],
+[
+"vessels",
+"الأوعية الدموية"
+],
+[
+"other",
+"أجهزة تانية ومصطلحات"
+]
+],
+"questions": [
+{
+"sec": "mov",
+"q": "In the anatomical position, the palms are facing:",
+"o": [
+"Medially",
+"Laterally",
+"Forwards",
+"Backwards"
+],
+"a": 2,
+"ex": "في الوضع التشريحي (anatomical position) الجسم واقف، الكفين (palms) بيبقوا لقدام أي facing forwards، مش لفوق ولا لتحت. لو الكف لفوق دي حركة مش وضع.",
+"terms": [
+[
+"anatomical position",
+"الوضع التشريحي"
+],
+[
+"palm",
+"راحة اليد"
+],
+[
+"facing forwards",
+"متجه لقدام"
+]
+],
+"bs": "لو شفت «anatomical position palms» في السؤال → اختار «Forwards»",
+"id": "a0",
+"n": "1",
+"i": 1
+},
+{
+"sec": "mov",
+"q": "Which plane divides the body into right and left equal parts?",
+"o": [
+"Median",
+"Coronal",
+"Oblique",
+"Paramedian"
+],
+"a": 0,
+"ex": "المستوى اللي بيقسم الجسم لنصين متساويين يمين وشمال هو المستوى المتوسط (median / mid-sagittal plane). أي مستوى موازي ليه بس مش في النص اسمه paramedian أو parasagittal.",
+"terms": [
+[
+"median plane",
+"المستوى المتوسط"
+],
+[
+"sagittal",
+"سهمي"
+],
+[
+"paramedian",
+"جانب المتوسط"
+]
+],
+"bs": "لو شفت «plane divides body» في السؤال → اختار «Median»",
+"id": "a1",
+"n": "2",
+"i": 2
+},
+{
+"sec": "mov",
+"q": "Which of the following planes divides the body into anterior and posterior parts?",
+"o": [
+"Transverse",
+"Parasagittal",
+"Axial",
+"Coronal"
+],
+"a": 3,
+"ex": "المستوى الإكليلي (coronal plane) بيقسم الجسم لقدام وورا (anterior and posterior). المستوى المستعرض (transverse) بيقسمه فوق وتحت.",
+"terms": [
+[
+"coronal plane",
+"المستوى الإكليلي"
+],
+[
+"anterior",
+"أمامي"
+],
+[
+"posterior",
+"خلفي"
+]
+],
+"bs": "لو شفت «following planes divides» في السؤال → اختار «Coronal»",
+"id": "a2",
+"n": "3",
+"i": 3
+},
+{
+"sec": "mov",
+"q": "The position of the ring finger in relation to the thumb is:",
+"o": [
+"Medial",
+"Lateral",
+"Distal",
+"Caudal"
+],
+"a": 0,
+"ex": "البنصر (ring finger) جنب الوسط، فبالنسبة للإبهام (thumb) هو medial أي ناحية خط الوسط. الإبهام نفسه هو الأبعد عن الوسط (lateral).",
+"terms": [
+[
+"ring finger",
+"البنصر"
+],
+[
+"thumb",
+"الإبهام"
+],
+[
+"medial",
+"إنسي / ناحية الوسط"
+]
+],
+"bs": "لو شفت «position ring finger» في السؤال → اختار «Medial»",
+"id": "a3",
+"n": "4",
+"i": 4
+},
+{
+"sec": "mov",
+"q": "The term that defines the position of the elbow in comparison to the wrist is:",
+"o": [
+"Proximal",
+"Distal",
+"Dorsall",
+"Caudal"
+],
+"a": 0,
+"ex": "الكوع (elbow) أقرب للجسم من الرسغ (wrist)، فنقول عليه proximal والرسغ distal. proximal = أقرب للجذر، distal = أبعد عنه.",
+"terms": [
+[
+"proximal",
+"قريب من الجذر"
+],
+[
+"distal",
+"بعيد عن الجذر"
+],
+[
+"wrist",
+"الرسغ"
+]
+],
+"bs": null,
+"id": "a4",
+"n": "5",
+"i": 5
+},
+{
+"sec": "mov",
+"q": "During an operation for removal of a swelling in the back under general anesthesia, the patient should be put in which position?",
+"o": [
+"Supine",
+"Lithotomy",
+"Prone",
+"Erect"
+],
+"a": 2,
+"ex": "العمليات في الضهر (back) بتحتاج المريض ينام على وشه، وده اسمه وضع الانبطاح (prone position). supine = على الضهر، lithotomy = على الضهر والرجلين مرفوعة.",
+"terms": [
+[
+"prone",
+"منبطح / على وشه"
+],
+[
+"supine",
+"مستلقي على ظهره"
+],
+[
+"lithotomy",
+"وضع الولادة"
+]
+],
+"bs": "لو شفت «operation removal swelling» في السؤال → اختار «Prone»",
+"id": "a5",
+"n": "6",
+"i": 6
+},
+{
+"sec": "mov",
+"q": "During turning of the key to open the door by using the right hand, the forearm undergoes:",
+"o": [
+"Wrist flexion",
+"Wrist extension",
+"Supination",
+"Thumb abduction"
+],
+"a": 2,
+"ex": "لف المفتاح باليد اليمين بيخلي الساعد (forearm) يلف بحيث راحة اليد تبقى لفوق، وده اسمه supination. الحركة في الساعد مش في الرسغ.",
+"terms": [
+[
+"supination",
+"بطح / لف الساعد لبره"
+],
+[
+"forearm",
+"الساعد"
+],
+[
+"rotation",
+"دوران"
+]
+],
+"bs": "لو شفت «turning open door» في السؤال → اختار «Supination»",
+"id": "a6",
+"n": "7",
+"i": 7
+},
+{
+"sec": "mov",
+"q": "When turning the screwdriver to loosen a screw using the right hand, the forearm undergoes:",
+"o": [
+"Abduction",
+"Inversion",
+"Eversion",
+"Pronation"
+],
+"a": 3,
+"ex": "فك المسمار بمفك باليد اليمين معناه إن الساعد بيلف بحيث راحة اليد تبقى لتحت، وده pronation. عكسها supination.",
+"terms": [
+[
+"pronation",
+"انبطاح الساعد"
+],
+[
+"screwdriver",
+"مفك"
+],
+[
+"supination",
+"بطح"
+]
+],
+"bs": "لو شفت «turning screwdriver loosen» في السؤال → اختار «Pronation»",
+"id": "a7",
+"n": "8",
+"i": 8
+},
+{
+"sec": "mov",
+"q": "When turning the hand so that the palm looks upwards, the forearm undergoes:",
+"o": [
+"Abduction",
+"Inversion",
+"Supination",
+"Pronation"
+],
+"a": 2,
+"ex": "لما الكف يبقى لفوق، الساعد عمل supination. لو الكف اتحول لتحت يبقى pronation.",
+"terms": [
+[
+"supination",
+"بطح"
+],
+[
+"palm upwards",
+"الكف لأعلى"
+],
+[
+"pronation",
+"انبطاح"
+]
+],
+"bs": null,
+"id": "a8",
+"n": "9",
+"i": 9
+},
+{
+"sec": "mov",
+"q": "The movement of approximation of two surfaces is called:",
+"o": [
+"Extension",
+"Abduction",
+"Flexion",
+"Protraction"
+],
+"a": 2,
+"ex": "تقريب سطحين من بعض (approximation of two surfaces) هو الثني (flexion). العكس extension. الاتجاه ناحية خط الوسط اسمه adduction.",
+"terms": [
+[
+"flexion",
+"ثني"
+],
+[
+"extension",
+"بسط"
+],
+[
+"approximation",
+"تقريب"
+]
+],
+"bs": "لو شفت «movement approximation surfaces» في السؤال → اختار «Flexion»",
+"id": "a9",
+"n": "10",
+"i": 10
+},
+{
+"sec": "mov",
+"q": "The movement of a limb towards the midline is called:",
+"o": [
+"Abduction",
+"Adduction",
+"Extension",
+"Retraction"
+],
+"a": 1,
+"ex": "حركة الطرف ناحية خط الوسط (midline) اسمها adduction، وبعده عنها abduction.",
+"terms": [
+[
+"adduction",
+"ضم / تقريب للوسط"
+],
+[
+"abduction",
+"تبعيد"
+],
+[
+"midline",
+"خط الوسط"
+]
+],
+"bs": "لو شفت «movement limb towards» في السؤال → اختار «Adduction»",
+"id": "a10",
+"n": "11",
+"i": 11
+},
+{
+"sec": "mov",
+"q": "Abduction of toes is away from the axis of:",
+"o": [
+"First toe",
+"Second toe",
+"Fourth toe",
+"Fifth toe"
+],
+"a": 1,
+"ex": "تبعيد (abduction) صوابع الرجل بيتقاس من محور الصباع التاني (second toe)، مش الأول. الأول هو اللي بيعمل منه الـ adduction.",
+"terms": [
+[
+"abduction of toes",
+"تبعيد الأصابع"
+],
+[
+"axis",
+"محور"
+],
+[
+"second toe",
+"الإصبع الثاني"
+]
+],
+"bs": null,
+"id": "a11",
+"n": "12",
+"i": 12
+},
+{
+"sec": "skin",
+"q": "Thick skin is present in:",
+"o": [
+"Face",
+"Abdomen",
+"Back",
+"Palm"
+],
+"a": 3,
+"ex": "الجلد السميك (thick skin) موجود في راحة اليد (palm) وباطن القدم، لأنها مناطق احتكاك. الوش والبطن والضهر جلدهم رقيق.",
+"terms": [
+[
+"thick skin",
+"الجلد السميك"
+],
+[
+"palm",
+"راحة اليد"
+],
+[
+"stratum corneum",
+"الطبقة القرنية"
+]
+],
+"bs": "لو شفت «thick skin present» في السؤال → اختار «Palm»",
+"id": "a12",
+"n": "13",
+"i": 13
+},
+{
+"sec": "skin",
+"q": "The skin is firmly attached to the superficial fascia in:",
+"o": [
+"Scalp",
+"Face",
+"Neck",
+"Dorsum of hand"
+],
+"a": 0,
+"ex": "فروة الراس (scalp) الجلد فيها مربوط بإحكام باللفافة السطحية (superficial fascia) والعضلة تحتها، عشان كده الجروح فيها بتنزف كتير.",
+"terms": [
+[
+"scalp",
+"فروة الرأس"
+],
+[
+"superficial fascia",
+"اللفافة السطحية"
+],
+[
+"firmly attached",
+"ملتصق بإحكام"
+]
+],
+"bs": "لو شفت «skin firmly attached» في السؤال → اختار «Scalp»",
+"id": "a13",
+"n": "14",
+"i": 14
+},
+{
+"sec": "skin",
+"q": "Subcutaneous fat is absent in:",
+"o": [
+"Scalp",
+"Scrotum",
+"Palm",
+"Breast"
+],
+"a": 1,
+"ex": "الدهن تحت الجلد (subcutaneous fat) مش موجود في كيس الصفن (scrotum) ولا في الجفون، لأن الأنسجة هناك رقيقة ومحتاجة مرونة.",
+"terms": [
+[
+"subcutaneous fat",
+"الدهن تحت الجلد"
+],
+[
+"scrotum",
+"كيس الصفن"
+],
+[
+"eyelids",
+"الجفون"
+]
+],
+"bs": null,
+"id": "a14",
+"n": "15",
+"i": 15
+},
+{
+"sec": "skin",
+"q": "The skin and fascia of the palms are characterized by being:",
+"o": [
+"Devoid of fat",
+"Loosely attached",
+"Thick",
+"Poorly keratinized"
+],
+"a": 2,
+"ex": "جلد راحة اليد (palm) ولفافتها بيتميزوا بالسمك (thick) وكثرة التصالب، والدهن فيها قليل ومحصور في خلايا.",
+"terms": [
+[
+"palm",
+"راحة اليد"
+],
+[
+"thick",
+"سميك"
+],
+[
+"fibrous septa",
+"حواجز ليفية"
+]
+],
+"bs": "لو شفت «skin fascia palms» في السؤال → اختار «Thick»",
+"id": "a15",
+"n": "16",
+"i": 16
+},
+{
+"sec": "skin",
+"q": "One of the following is a function of superficial fascia:",
+"o": [
+"Separates muscles into compartments",
+"Forms retinacula",
+"Helps in venous return",
+"Gives the body its shape"
+],
+"a": 3,
+"ex": "من وظايف اللفافة السطحية (superficial fascia) إنها بتدي الجسم شكله (gives the body its shape) وبتحفظ حرارة الجسم. تقسيم العضلات ووظيفة الأربطة والعروض وظايف اللفافة العميقة.",
+"terms": [
+[
+"superficial fascia",
+"اللفافة السطحية"
+],
+[
+"deep fascia",
+"اللفافة العميقة"
+],
+[
+"body shape",
+"شكل الجسم"
+]
+],
+"bs": "لو شفت «following function superficial» في السؤال → اختار «Gives the body its shape»",
+"id": "a16",
+"n": "17",
+"i": 17
+},
+{
+"sec": "skin",
+"q": "Fat is absent in the superficial fascia of the:",
+"o": [
+"Abdomen",
+"Eyelids",
+"Back of thigh",
+"Back"
+],
+"a": 1,
+"ex": "الدهن مش موجود في اللفافة السطحية للجفون (eyelids) ولا لكيس الصفن، لأنها أنسجة رقيقة بتتحرك كتير.",
+"terms": [
+[
+"eyelids",
+"الجفون"
+],
+[
+"superficial fascia",
+"اللفافة السطحية"
+],
+[
+"fat",
+"دهن"
+]
+],
+"bs": "لو شفت «absent superficial fascia» في السؤال → اختار «Eyelids»",
+"id": "a17",
+"n": "18",
+"i": 18
+},
+{
+"sec": "bones",
+"q": "Growth of bones in length depends on:",
+"o": [
+"Periosteum",
+"Endosteum",
+"Epiphyseal plate",
+"Metaphysis"
+],
+"a": 2,
+"ex": "نمو العظم في الطول (growth in length) بيحصل من صفيحة النمو (epiphyseal plate) اللي بين الإيبيفيز والميتافيز. لما تقفل النمو بيقف.",
+"terms": [
+[
+"epiphyseal plate",
+"صفيحة النمو"
+],
+[
+"epiphysis",
+"نهاية العظم"
+],
+[
+"metaphysis",
+"ما بين النهايتين"
+]
+],
+"bs": null,
+"id": "a18",
+"n": "19",
+"i": 19
+},
+{
+"sec": "bones",
+"q": "Growth of bones in width depends on:",
+"o": [
+"Periosteum",
+"Epiphysis",
+"Epiphyseal plate",
+"Metaphysis"
+],
+"a": 0,
+"ex": "نمو العظم في العرض (growth in width) بيحصل من السمحاق (periosteum) اللي بيرسب عظم جديد على السطح.",
+"terms": [
+[
+"periosteum",
+"السمحاق"
+],
+[
+"endosteum",
+"بطانة تجويف العظم"
+],
+[
+"appositional growth",
+"نمو بالترسيب"
+]
+],
+"bs": "لو شفت «growth bones width» في السؤال → اختار «Periosteum»",
+"id": "a19",
+"n": "20",
+"i": 20
+},
+{
+"sec": "bones",
+"q": "An example of pneumatic bone is:",
+"o": [
+"Maxilla",
+"Patella",
+"Carpal",
+"Vertebra"
+],
+"a": 0,
+"ex": "العظام الهوائية (pneumatic bones) فيها تجاويف مبطنة بمخاطية وبتتصل بالأنف، زي عظم الفك العلوي (maxilla) والجبهي والوتدي. عشان كده هي موجودة في الجمجمة.",
+"terms": [
+[
+"pneumatic bone",
+"عظم هوائي"
+],
+[
+"maxilla",
+"الفك العلوي"
+],
+[
+"paranasal sinus",
+"جيوب أنفية"
+]
+],
+"bs": "لو شفت «example pneumatic bone» في السؤال → اختار «Maxilla»",
+"id": "a20",
+"n": "21",
+"i": 21
+},
+{
+"sec": "bones",
+"q": "The scapula is an example of ... bone:",
+"o": [
+"Long",
+"Short long",
+"Flat",
+"Pneumatic"
+],
+"a": 2,
+"ex": "لوح الكتف (scapula) عظم مفلطح (flat bone)، بيتكون من صفيحتين عظم مع نخاع بينهم.",
+"terms": [
+[
+"scapula",
+"لوح الكتف"
+],
+[
+"flat bone",
+"عظم مفلطح"
+],
+[
+"compact bone",
+"عظم مدمج"
+]
+],
+"bs": "لو شفت «scapula example bone» في السؤال → اختار «Flat»",
+"id": "a21",
+"n": "22",
+"i": 22
+},
+{
+"sec": "bones",
+"q": "Which of the following is a short bone?",
+"o": [
+"Sternum",
+"Vertebra",
+"Scaphoid",
+"Maxilla"
+],
+"a": 2,
+"ex": "العظام القصيرة (short bones) زي عظام الرسغ (carpal) والعرقوب (tarsal)، طولها وعرضها وسُمكها متقاربين.",
+"terms": [
+[
+"short bone",
+"عظم قصير"
+],
+[
+"carpal",
+"عظام الرسغ"
+],
+[
+"scaphoid",
+"الزورقي"
+]
+],
+"bs": "لو شفت «following short bone» في السؤال → اختار «Scaphoid»",
+"id": "a22",
+"n": "23",
+"i": 23
+},
+{
+"sec": "bones",
+"q": "An example of irregular ... bone:",
+"o": [
+"Vertebra",
+"Scapula",
+"Tarsus",
+"Clavicle"
+],
+"a": 0,
+"ex": "العظام غير المنتظمة (irregular bones) زي الفقرات (vertebra)، شكلها غير منتظم وفيه نواتئ ومفاصل.",
+"terms": [
+[
+"irregular bone",
+"عظم غير منتظم"
+],
+[
+"vertebra",
+"فقرة"
+],
+[
+"process",
+"نتوء"
+]
+],
+"bs": null,
+"id": "a23",
+"n": "24",
+"i": 24
+},
+{
+"sec": "bones",
+"q": "The following is an example of sesamoid bone:",
+"o": [
+"Maxilla",
+"Patella",
+"Vertebra",
+"Scapula"
+],
+"a": 1,
+"ex": "العظم السمسماني (sesamoid bone) بيتكون جوّه وتر، زي الرضفة (patella) اللي في وتر العضلة الرباعية.",
+"terms": [
+[
+"sesamoid bone",
+"عظم سمسماني"
+],
+[
+"patella",
+"الرضفة"
+],
+[
+"tendon",
+"وتر"
+]
+],
+"bs": "لو شفت «following example sesamoid» في السؤال → اختار «Patella»",
+"id": "a24",
+"n": "25",
+"i": 25
+},
+{
+"sec": "bones",
+"q": "Which of the following is a short bone?",
+"o": [
+"Sternum",
+"Vertebra",
+"Carpal",
+"Maxilla"
+],
+"a": 2,
+"ex": "العظام القصيرة (short bones) زي عظام الرسغ (carpal) والعرقوب (tarsal)، طولها وعرضها وسُمكها متقاربين.",
+"terms": [
+[
+"short bone",
+"عظم قصير"
+],
+[
+"carpal",
+"عظام الرسغ"
+],
+[
+"scaphoid",
+"الزورقي"
+]
+],
+"bs": "لو شفت «following short bone» في السؤال → اختار «Carpal»",
+"id": "a25",
+"n": "26",
+"i": 26
+},
+{
+"sec": "bones",
+"q": "An example of flat bone:",
+"o": [
+"Vertebra",
+"Scapula",
+"Tarsus",
+"Clavicle"
+],
+"a": 1,
+"ex": "لوح الكتف (scapula) عظم مفلطح (flat bone)، بيتكون من صفيحتين عظم مع نخاع بينهم.",
+"terms": [
+[
+"scapula",
+"لوح الكتف"
+],
+[
+"flat bone",
+"عظم مفلطح"
+],
+[
+"compact bone",
+"عظم مدمج"
+]
+],
+"bs": "لو شفت «example flat bone» في السؤال → اختار «Scapula»",
+"id": "a26",
+"n": "27",
+"i": 27
+},
+{
+"sec": "bones",
+"q": "Pneumatic bones are present in:",
+"o": [
+"Shoulder girdle",
+"Tarsus",
+"Pelvis",
+"Skull"
+],
+"a": 3,
+"ex": "العظام الهوائية (pneumatic bones) فيها تجاويف مبطنة بمخاطية وبتتصل بالأنف، زي عظم الفك العلوي (maxilla) والجبهي والوتدي. عشان كده هي موجودة في الجمجمة.",
+"terms": [
+[
+"pneumatic bone",
+"عظم هوائي"
+],
+[
+"maxilla",
+"الفك العلوي"
+],
+[
+"paranasal sinus",
+"جيوب أنفية"
+]
+],
+"bs": "لو شفت «pneumatic bones present» في السؤال → اختار «Skull»",
+"id": "a27",
+"n": "28",
+"i": 28
+},
+{
+"sec": "joints",
+"q": "A joint that is liable to ossify is:",
+"o": [
+"Syndesmosis",
+"Primary cartilaginous",
+"Secondary cartilaginous",
+"Ellipsoid"
+],
+"a": 1,
+"ex": "المفصل الغضروفي الأولي (primary cartilaginous / synchondrosis) زي صفيحة النمو، غضروفه هيالي وبيتعظم مع الوقت (liable to ossify).",
+"terms": [
+[
+"primary cartilaginous",
+"غضروفي أولي"
+],
+[
+"synchondrosis",
+"الالتحام الغضروفي"
+],
+[
+"ossify",
+"يتعظم"
+]
+],
+"bs": "لو شفت «joint that liable» في السؤال → اختار «Primary cartilaginous»",
+"id": "a28",
+"n": "29",
+"i": 29
+},
+{
+"sec": "joints",
+"q": "An example of fibrous joint is:",
+"o": [
+"Skull suture",
+"Symphysis pubis",
+"Superior radioulnar joint",
+"Elbow joint"
+],
+"a": 0,
+"ex": "المفصل الليفي (fibrous joint) زي درزات الجمجمة (skull suture)، العظام متوصلة بأنسجة ليفية ومفيش حركة.",
+"terms": [
+[
+"fibrous joint",
+"مفصل ليفي"
+],
+[
+"suture",
+"درز"
+],
+[
+"syndesmosis",
+"الارتباط الليفي"
+]
+],
+"bs": "لو شفت «example fibrous joint» في السؤال → اختار «Skull suture»",
+"id": "a29",
+"n": "30",
+"i": 30
+},
+{
+"sec": "joints",
+"q": "The joints between the bones of the skull vault belong to:",
+"o": [
+"Syndesmosis",
+"Sutures",
+"Symphysis",
+"Gomphosis"
+],
+"a": 1,
+"ex": "العظام اللي بتكوّن سقف الجمجمة (skull vault) بتتصل بدرزات (sutures) وهي نوع من المفاصل الليفية.",
+"terms": [
+[
+"suture",
+"درز"
+],
+[
+"skull vault",
+"سقف الجمجمة"
+],
+[
+"gomphosis",
+"المفصل السنخي"
+]
+],
+"bs": "لو شفت «joints between bones» في السؤال → اختار «Sutures»",
+"id": "a30",
+"n": "31",
+"i": 31
+},
+{
+"sec": "joints",
+"q": "The following joints are classified as synovial ellipsoid joint:",
+"o": [
+"Elbow",
+"Wrist",
+"Intercarpal",
+"Interphalangeal"
+],
+"a": 1,
+"ex": "الرسغ (wrist) مفصل زليلي بيضاوي (ellipsoid)، بيسمح بحركة في اتجاهين. الكوع hinge والكتف ball & socket.",
+"terms": [
+[
+"ellipsoid joint",
+"مفصل بيضاوي"
+],
+[
+"wrist",
+"الرسغ"
+],
+[
+"synovial",
+"زليلي"
+]
+],
+"bs": "لو شفت «following joints classified» في السؤال → اختار «Wrist»",
+"id": "a31",
+"n": "32",
+"i": 32
+},
+{
+"sec": "joints",
+"q": "The type of shoulder joint is:",
+"o": [
+"Ball & socket",
+"Plane",
+"Saddle",
+"Hinge"
+],
+"a": 0,
+"ex": "مفصل الكتف (shoulder) من النوع الكروي التجويفي (ball & socket)، وده بيسمح بحركة في كل الاتجاهات.",
+"terms": [
+[
+"ball and socket",
+"كروي تجويفي"
+],
+[
+"shoulder joint",
+"مفصل الكتف"
+],
+[
+"range of motion",
+"مدى الحركة"
+]
+],
+"bs": null,
+"id": "a32",
+"n": "33",
+"i": 33
+},
+{
+"sec": "joints",
+"q": "Which of the following joints doesn’t allow movement?",
+"o": [
+"Primary cartilaginous",
+"Secondary cartilaginous",
+"Pivot",
+"Hinge"
+],
+"a": 0,
+"ex": "المفصل الغضروفي الأولي (primary cartilaginous) مبيسمحش بحركة، لأن الغضروف هيالي وبيلتحم. المفاصل الزليلية هي اللي بتتحرك.",
+"terms": [
+[
+"primary cartilaginous",
+"غضروفي أولي"
+],
+[
+"hyaline cartilage",
+"غضروف هيالي"
+],
+[
+"movement",
+"حركة"
+]
+],
+"bs": "لو شفت «following joints doesn» في السؤال → اختار «Primary cartilaginous»",
+"id": "a33",
+"n": "34",
+"i": 34
+},
+{
+"sec": "joints",
+"q": "Which of the following joints is secondary cartilaginous?",
+"o": [
+"Shoulder",
+"Intervertebral disc",
+"Inferior tibio-fibular",
+"Epiphyseal plate"
+],
+"a": 1,
+"ex": "الغضروف الثانوي (secondary cartilaginous / symphysis) زي الغضروف بين الفقرات (intervertebral disc) والارتفاق العاني، الغضروف فيه ليفي أبيض.",
+"terms": [
+[
+"secondary cartilaginous",
+"غضروفي ثانوي"
+],
+[
+"intervertebral disc",
+"الغضروف بين الفقرات"
+],
+[
+"symphysis",
+"ارتفاق"
+]
+],
+"bs": "لو شفت «following joints secondary» في السؤال → اختار «Intervertebral disc»",
+"id": "a34",
+"n": "35",
+"i": 35
+},
+{
+"sec": "joints",
+"q": "Which of the following joints is primary cartilaginous?",
+"o": [
+"Shoulder",
+"Intervertebral disc",
+"Epiphyseal plate",
+"Inferior tibio-fibular"
+],
+"a": 2,
+"ex": "صفيحة النمو (epiphyseal plate) مفصل غضروفي أولي، غضروفها هيالي وبتتعظم بعد البلوغ.",
+"terms": [
+[
+"epiphyseal plate",
+"صفيحة النمو"
+],
+[
+"primary cartilaginous",
+"غضروفي أولي"
+],
+[
+"hyaline",
+"هيالي"
+]
+],
+"bs": "لو شفت «following joints primary» في السؤال → اختار «Epiphyseal plate»",
+"id": "a35",
+"n": "36",
+"i": 36
+},
+{
+"sec": "joints",
+"q": "Which of the following joints is hinge?",
+"o": [
+"Inferior radioulnar",
+"Elbow",
+"Sternoclavicular",
+"Metacarpophalangeal"
+],
+"a": 1,
+"ex": "الكوع (elbow) مفصل رزي (hinge joint)، بيسمح بالثني والبسط بس. الراديولنار العلوي والسفلي pivot.",
+"terms": [
+[
+"hinge joint",
+"مفصل رزي"
+],
+[
+"elbow",
+"الكوع"
+],
+[
+"pivot joint",
+"مفصل محوري"
+]
+],
+"bs": "لو شفت «following joints hinge» في السؤال → اختار «Elbow»",
+"id": "a36",
+"n": "37",
+"i": 37
+},
+{
+"sec": "joints",
+"q": "In secondary cartilaginous joints, bones are united by:",
+"o": [
+"Synovial fluid",
+"Hyaline cartilage",
+"White fibrocartilage",
+"Yellow elastic cartilage"
+],
+"a": 2,
+"ex": "في المفصل الغضروفي الثانوي العظام بتتصل بغضروف ليفي أبيض (white fibrocartilage)، وده اللي بيدي المرونة والامتصاص.",
+"terms": [
+[
+"white fibrocartilage",
+"غضروف ليفي أبيض"
+],
+[
+"secondary cartilaginous",
+"غضروفي ثانوي"
+],
+[
+"disc",
+"قرص"
+]
+],
+"bs": "لو شفت «secondary cartilaginous joints» في السؤال → اختار «White fibrocartilage»",
+"id": "a37",
+"n": "38",
+"i": 38
+},
+{
+"sec": "muscles",
+"q": "Which of the following muscles is striated & voluntary?",
+"o": [
+"Skeletal",
+"Smooth",
+"Uterine",
+"Intestinal"
+],
+"a": 0,
+"ex": "العضلة الهيكلية (skeletal muscle) مخططة وإرادية (striated & voluntary)، يعني بتتحكم فيها بمزاجك.",
+"terms": [
+[
+"skeletal muscle",
+"عضلة هيكلية"
+],
+[
+"striated",
+"مخططة"
+],
+[
+"voluntary",
+"إرادية"
+]
+],
+"bs": "لو شفت «following muscles striated» في السؤال → اختار «Skeletal»",
+"id": "a38",
+"n": "39",
+"i": 39
+},
+{
+"sec": "muscles",
+"q": "Which of the following muscles is striated & involuntary?",
+"o": [
+"Cardiac",
+"Smooth",
+"Uterine",
+"Intestinal"
+],
+"a": 0,
+"ex": "عضلة القلب (cardiac muscle) مخططة لكن لا إرادية (striated & involuntary)، شغالة من غير أمر منك.",
+"terms": [
+[
+"cardiac muscle",
+"عضلة القلب"
+],
+[
+"involuntary",
+"لا إرادية"
+],
+[
+"striated",
+"مخططة"
+]
+],
+"bs": "لو شفت «following muscles striated» في السؤال → اختار «Cardiac»",
+"id": "a39",
+"n": "40",
+"i": 40
+},
+{
+"sec": "muscles",
+"q": "An example of strap-like muscle:",
+"o": [
+"Sartorius",
+"Quadratus lumborum",
+"Temporalis",
+"Trapezius"
+],
+"a": 0,
+"ex": "العضلة الشريطية (strap-like) زي العضلة الخياطية (sartorius)، طويلة ورقيقة وزي الشريط.",
+"terms": [
+[
+"strap-like",
+"شريطية"
+],
+[
+"sartorius",
+"العضلة الخياطية"
+],
+[
+"muscle shape",
+"شكل العضلة"
+]
+],
+"bs": "لو شفت «example strap like» في السؤال → اختار «Sartorius»",
+"id": "a40",
+"n": "41",
+"i": 41
+},
+{
+"sec": "muscles",
+"q": "An example of quadrangular muscle:",
+"o": [
+"Sartorius",
+"Quadratus lumborum",
+"Biceps brachii",
+"Quadriceps femoris"
+],
+"a": 1,
+"ex": "العضلة الرباعية الشكل (quadrangular) زي المربعة القطنية (quadratus lumborum).",
+"terms": [
+[
+"quadrangular",
+"رباعية الشكل"
+],
+[
+"quadratus lumborum",
+"المربعة القطنية"
+],
+[
+"fiber direction",
+"اتجاه الألياف"
+]
+],
+"bs": null,
+"id": "a41",
+"n": "42",
+"i": 42
+},
+{
+"sec": "muscles",
+"q": "An example of fusiform muscle:",
+"o": [
+"Quadratus lumborum",
+"Biceps brachii",
+"Temporalis",
+"Trapezius"
+],
+"a": 1,
+"ex": "العضلة المغزلية (fusiform) زي العضلة ذات الراسين العضدية (biceps brachii): سميكة في النص ومدببة من الطرفين.",
+"terms": [
+[
+"fusiform",
+"مغزلية"
+],
+[
+"biceps brachii",
+"ذات الرأسين العضدية"
+],
+[
+"belly",
+"بطن العضلة"
+]
+],
+"bs": "لو شفت «example fusiform muscle» في السؤال → اختار «Biceps brachii»",
+"id": "a42",
+"n": "43",
+"i": 43
+},
+{
+"sec": "muscles",
+"q": "An example of bipennate muscle:",
+"o": [
+"Flexor pollicis longus",
+"Deltoid",
+"Tibialis anterior",
+"Rectus femoris"
+],
+"a": 3,
+"ex": "العضلة ذات الريشتين (bipennate) زي العضلة المستقيمة الفخذية (rectus femoris) والعضلات الظهرانية بين العظام (dorsal interossei): الألياف على جنبي وتر مركزي.",
+"terms": [
+[
+"bipennate",
+"ذات ريشتين"
+],
+[
+"rectus femoris",
+"المستقيمة الفخذية"
+],
+[
+"dorsal interossei",
+"الظهرانية بين العظام"
+]
+],
+"bs": "لو شفت «example bipennate muscle» في السؤال → اختار «Rectus femoris»",
+"id": "a43",
+"n": "44",
+"i": 44
+},
+{
+"sec": "muscles",
+"q": "Which of the following is an example of unipennate muscle?",
+"o": [
+"Flexor pollicis longus",
+"Sartorius",
+"Tibialis anterior",
+"Rectus femoris"
+],
+"a": 0,
+"ex": "العضلة ذات الريشة الواحدة (unipennate) زي القابضة الطويلة للإبهام (flexor pollicis longus): الألياف على ناحية واحدة من الوتر.",
+"terms": [
+[
+"unipennate",
+"ذات ريشة واحدة"
+],
+[
+"flexor pollicis longus",
+"القابضة الطويلة للإبهام"
+],
+[
+"tendon",
+"وتر"
+]
+],
+"bs": null,
+"id": "a44",
+"n": "45",
+"i": 45
+},
+{
+"sec": "muscles",
+"q": "An example of circumpennate muscle is:",
+"o": [
+"Flexor pollicis longus",
+"Deltoid",
+"Tibialis anterior",
+"Rectus femoris"
+],
+"a": 2,
+"ex": "العضلة نصف الريشية (circumpennate / semipennate) زي العضلة الظنبوبية الأمامية (tibialis anterior): الوتر في النص والألياف حواليه.",
+"terms": [
+[
+"circumpennate",
+"نصف ريشية"
+],
+[
+"tibialis anterior",
+"الظنبوبية الأمامية"
+],
+[
+"pennate",
+"ريشية"
+]
+],
+"bs": "لو شفت «example circumpennate muscle» في السؤال → اختار «Tibialis anterior»",
+"id": "a45",
+"n": "46",
+"i": 46
+},
+{
+"sec": "muscles",
+"q": "An example of multipennate muscle:",
+"o": [
+"Deltoid",
+"Flexor pollicis longus",
+"Sartorius",
+"Trapezius"
+],
+"a": 0,
+"ex": "العضلة متعددة الريش (multipennate) زي العضلة الدالية (deltoid): ألياف على كذا وتر.",
+"terms": [
+[
+"multipennate",
+"متعددة الريش"
+],
+[
+"deltoid",
+"الدالية"
+],
+[
+"fascicles",
+"حزم ليفية"
+]
+],
+"bs": "لو شفت «example multipennate muscle» في السؤال → اختار «Deltoid»",
+"id": "a46",
+"n": "47",
+"i": 47
+},
+{
+"sec": "muscles",
+"q": "An example of triangular muscle:",
+"o": [
+"Sartorius",
+"Biceps brachii",
+"Temporalis",
+"Trapezius"
+],
+"a": 2,
+"ex": "العضلة المثلثية (triangular) زي العضلة الصدغية (temporalis): قاعدتها عريضة وبتضيق ناحية الوتر.",
+"terms": [
+[
+"triangular",
+"مثلثية"
+],
+[
+"temporalis",
+"الصدغية"
+],
+[
+"origin and insertion",
+"المنشأ والمرتكز"
+]
+],
+"bs": "لو شفت «example triangular muscle» في السؤال → اختار «Temporalis»",
+"id": "a47",
+"n": "48",
+"i": 48
+},
+{
+"sec": "muscles",
+"q": "An example of spiral muscle:",
+"o": [
+"Sartorius",
+"Quadratus lumborum",
+"Biceps brachii",
+"Trapezius"
+],
+"a": 3,
+"ex": "العضلة الحلزونية (spiral) زي العضلة شبه المنحرفة (trapezius): الألياف بتلف حول العظم.",
+"terms": [
+[
+"spiral",
+"حلزونية"
+],
+[
+"trapezius",
+"شبه المنحرفة"
+],
+[
+"twist",
+"التفاف"
+]
+],
+"bs": "لو شفت «example spiral muscle» في السؤال → اختار «Trapezius»",
+"id": "a48",
+"n": "49",
+"i": 49
+},
+{
+"sec": "muscles",
+"q": "An example of circular muscle:",
+"o": [
+"Sternocleidomastoid",
+"Orbicularis oculi",
+"Sartorius",
+"Trapezius"
+],
+"a": 1,
+"ex": "العضلة الدائرية (circular) زي العضلة العينية الدائرية (orbicularis oculi) والفمية، بتقفل الفتحات.",
+"terms": [
+[
+"circular",
+"دائرية"
+],
+[
+"orbicularis oculi",
+"العينية الدائرية"
+],
+[
+"sphincter",
+"مصرة"
+]
+],
+"bs": "لو شفت «example circular muscle» في السؤال → اختار «Orbicularis oculi»",
+"id": "a49",
+"n": "50",
+"i": 50
+},
+{
+"sec": "muscles",
+"q": "An example of cruciate muscle:",
+"o": [
+"Sternocleidomastoid",
+"Tibialis anterior",
+"Trapezius",
+"Orbicularis oculi"
+],
+"a": 0,
+"ex": "العضلة المتصالبة (cruciate) زي القصية الترقوية الحلمية (sternocleidomastoid): أليافها بتتقاطع.",
+"terms": [
+[
+"cruciate",
+"متصالبة"
+],
+[
+"sternocleidomastoid",
+"القصية الترقوية الحلمية"
+],
+[
+"crossing",
+"تقاطع"
+]
+],
+"bs": null,
+"id": "a50",
+"n": "51",
+"i": 51
+},
+{
+"sec": "nervous",
+"q": "Which of the following belongs to the peripheral nervous system?",
+"o": [
+"Dorsal column",
+"Cerebral cortex",
+"Dorsal root ganglion",
+"Diencephalon"
+],
+"a": 2,
+"ex": "الجهاز العصبي المحيطي (peripheral nervous system) فيه الأعصاب والعقد اللي بره الجهاز العصبي المركزي، زي العقدة الجذرية الظهرانية (dorsal root ganglion). المخ والنخاع والدماغ البيني من المركزي.",
+"terms": [
+[
+"peripheral nervous system",
+"الجهاز العصبي المحيطي"
+],
+[
+"dorsal root ganglion",
+"العقدة الجذرية الظهرانية"
+],
+[
+"central nervous system",
+"الجهاز العصبي المركزي"
+]
+],
+"bs": null,
+"id": "a51",
+"n": "",
+"i": 52
+},
+{
+"sec": "nervous",
+"q": "Which of the following parts of spinal nerve contains no sensory fibers?",
+"o": [
+"Ventral root",
+"Ventral ramus",
+"Dorsal ramus",
+"Nerve trunk"
+],
+"a": 0,
+"ex": "الجذر البطني (ventral root) فيه ألياف حركية بس، مفيش فيه ألياف حسية. الألياف الحسية بتيجي من الجذر الظهراني.",
+"terms": [
+[
+"ventral root",
+"الجذر البطني"
+],
+[
+"motor fibers",
+"ألياف حركية"
+],
+[
+"sensory fibers",
+"ألياف حسية"
+]
+],
+"bs": "لو شفت «following parts spinal» في السؤال → اختار «Ventral root»",
+"id": "a52",
+"n": "",
+"i": 53
+},
+{
+"sec": "nervous",
+"q": "Which of the following parts of spinal nerve is purely sensory?",
+"o": [
+"Dorsal root",
+"Ventral ramus",
+"Dorsal ramus",
+"Nerve trunk"
+],
+"a": 0,
+"ex": "الجذر الظهراني (dorsal root) حسي بالكامل (purely sensory)، وفيه العقدة الجذرية. الجذر البطني حركي.",
+"terms": [
+[
+"dorsal root",
+"الجذر الظهراني"
+],
+[
+"sensory",
+"حسي"
+],
+[
+"spinal nerve",
+"العصب الشوكي"
+]
+],
+"bs": "لو شفت «following parts spinal» في السؤال → اختار «Dorsal root»",
+"id": "a53",
+"n": "",
+"i": 54
+},
+{
+"sec": "vessels",
+"q": "Which of the following is a functional end artery?",
+"o": [
+"Coronary arteries",
+"Splenic artery",
+"Vasa recta of intestine",
+"Renal artery"
+],
+"a": 0,
+"ex": "الشريان الانتهائي الوظيفي (functional end artery) هو شريان بيسد لوحده وبيموت الجزء اللي بيغذيه، زي الشرايين التاجية (coronary arteries) والطحالي.",
+"terms": [
+[
+"functional end artery",
+"شريان انتهائي وظيفي"
+],
+[
+"coronary arteries",
+"الشرايين التاجية"
+],
+[
+"infarction",
+"احتشاء"
+]
+],
+"bs": "لو شفت «following functional artery» في السؤال → اختار «Coronary arteries»",
+"id": "a54",
+"n": "52",
+"i": 55
+},
+{
+"sec": "vessels",
+"q": "Which one of the following is an anatomical end artery?",
+"o": [
+"Central retinal",
+"Arteries around joints",
+"Uterine",
+"Facial"
+],
+"a": 0,
+"ex": "الشريان الانتهائي التشريحي (anatomical end artery) هو شريان من غير فروع جانبية كفاية، زي الشريان الشبكي المركزي (central retinal artery).",
+"terms": [
+[
+"anatomical end artery",
+"شريان انتهائي تشريحي"
+],
+[
+"central retinal artery",
+"الشريان الشبكي المركزي"
+],
+[
+"anastomosis",
+"تشابك"
+]
+],
+"bs": "لو شفت «following anatomical artery» في السؤال → اختار «Central retinal»",
+"id": "a55",
+"n": "53",
+"i": 56
+},
+{
+"sec": "vessels",
+"q": "Blood transported by the pulmonary veins returns to the:",
+"o": [
+"Left atrium",
+"Right ventricle",
+"Left ventricle",
+"Aorta"
+],
+"a": 0,
+"ex": "الأوردة الرئوية (pulmonary veins) بترجع الدم المؤكسج للقلب في الأذين الأيسر (left atrium)، عشان كده هي الأوردة الوحيدة اللي بتشيل دم مؤكسج.",
+"terms": [
+[
+"pulmonary veins",
+"الأوردة الرئوية"
+],
+[
+"left atrium",
+"الأذين الأيسر"
+],
+[
+"oxygenated blood",
+"دم مؤكسج"
+]
+],
+"bs": "لو شفت «blood transported pulmonary» في السؤال → اختار «Left atrium»",
+"id": "a56",
+"n": "54",
+"i": 57
+},
+{
+"sec": "vessels",
+"q": "A region devoid of lymphatics:",
+"o": [
+"Scalp",
+"Bone marrow",
+"Vertebral column",
+"Back of neck"
+],
+"a": 1,
+"ex": "مناطق مفيش فيها أوعية ليمفاوية (lymphatics): نخاع العظم، البشرة (epidermis)، المخ، القرنية، الجفون. عشان كده الالتهابات بتنتشر منها بسهولة.",
+"terms": [
+[
+"lymphatics",
+"أوعية ليمفاوية"
+],
+[
+"epidermis",
+"البشرة"
+],
+[
+"bone marrow",
+"نخاع العظم"
+]
+],
+"bs": "لو شفت «region devoid lymphatics» في السؤال → اختار «Bone marrow»",
+"id": "a57",
+"n": "55",
+"i": 58
+},
+{
+"sec": "vessels",
+"q": "Which of the following structures lacks lymphatics?",
+"o": [
+"Epidermi",
+"Splenic capsule",
+"Long bones",
+"Heart"
+],
+"a": 0,
+"ex": "مناطق مفيش فيها أوعية ليمفاوية (lymphatics): نخاع العظم، البشرة (epidermis)، المخ، القرنية، الجفون. عشان كده الالتهابات بتنتشر منها بسهولة.",
+"terms": [
+[
+"lymphatics",
+"أوعية ليمفاوية"
+],
+[
+"epidermis",
+"البشرة"
+],
+[
+"bone marrow",
+"نخاع العظم"
+]
+],
+"bs": "لو شفت «following structures lacks» في السؤال → اختار «Epidermi»",
+"id": "a58",
+"n": "56",
+"i": 59
+},
+{
+"sec": "vessels",
+"q": "A site lacking lymphatics is:",
+"o": [
+"Dermis",
+"Mucous membranes",
+"Brain",
+"Intestines"
+],
+"a": 2,
+"ex": "مناطق مفيش فيها أوعية ليمفاوية (lymphatics): نخاع العظم، البشرة (epidermis)، المخ، القرنية، الجفون. عشان كده الالتهابات بتنتشر منها بسهولة.",
+"terms": [
+[
+"lymphatics",
+"أوعية ليمفاوية"
+],
+[
+"epidermis",
+"البشرة"
+],
+[
+"bone marrow",
+"نخاع العظم"
+]
+],
+"bs": "لو شفت «site lacking lymphatics» في السؤال → اختار «Brain»",
+"id": "a59",
+"n": "57",
+"i": 60
+},
+{
+"sec": "vessels",
+"q": "Which of the following has rich lymphatics?",
+"o": [
+"Bone marrow",
+"Spinal cord",
+"Nails",
+"Dermis of skin"
+],
+"a": 3,
+"ex": "الأدمة (dermis) فيها أوعية ليمفاوية كتير، لأنها النسيج الضام الأساسي للجلد.",
+"terms": [
+[
+"dermis",
+"الأدمة"
+],
+[
+"lymphatic vessels",
+"أوعية ليمفاوية"
+],
+[
+"skin",
+"الجلد"
+]
+],
+"bs": null,
+"id": "a60",
+"n": "58",
+"i": 61
+},
+{
+"sec": "vessels",
+"q": "Pulmonary circulation includes flow of blood from:",
+"o": [
+"Left ventricle through aorta to body",
+"Right ventricle through pulmonary trunk to lungs",
+"Left atrium through left ventricle to aorta",
+"Right ventricle through aorta to lungs"
+],
+"a": 1,
+"ex": "الدورة الرئوية (pulmonary circulation) بتبدأ من البطين الأيمن (right ventricle) للجذع الرئوي (pulmonary trunk) للرئتين، وبترجع للأذين الأيسر.",
+"terms": [
+[
+"pulmonary circulation",
+"الدورة الرئوية"
+],
+[
+"pulmonary trunk",
+"الجذع الرئوي"
+],
+[
+"right ventricle",
+"البطين الأيمن"
+]
+],
+"bs": null,
+"id": "a62",
+"n": "",
+"i": 62
+},
+{
+"sec": "vessels",
+"q": "A vessel that connects an artery with another artery is called:",
+"o": [
+"Anastomosis",
+"Capillary",
+"Vasa vasorum",
+"End artery"
+],
+"a": 0,
+"ex": "الشريان اللي بيوصل شريان بشريان اسمه تشابك (anastomosis). لو مفيش تشابك يبقى الشريان انتهائي.",
+"terms": [
+[
+"anastomosis",
+"تشابك"
+],
+[
+"artery",
+"شريان"
+],
+[
+"end artery",
+"شريان انتهائي"
+]
+],
+"bs": "لو شفت «vessel that connects» في السؤال → اختار «Anastomosis»",
+"id": "a63",
+"n": "60",
+"i": 63
+},
+{
+"sec": "vessels",
+"q": "The portal circulation includes the flow of blood from:",
+"o": [
+"Right ventricle through pulmonary trunk to lungs",
+"Left atrium through left ventricle to aorta",
+"Intestinal capillaries to sinusoids of liver",
+"Liver sinusoids to inferior vena cava to right atrium"
+],
+"a": 2,
+"ex": "الدورة البابية (portal circulation) الدم فيها بيمشي من شعيرات الأمعاء (intestinal capillaries) للوريد البابي ثم جيوب الكبد (sinusoids of liver) قبل ما يرجع للقلب.",
+"terms": [
+[
+"portal circulation",
+"الدورة البابية"
+],
+[
+"portal vein",
+"الوريد البابي"
+],
+[
+"liver sinusoids",
+"جيوب الكبد"
+]
+],
+"bs": "لو شفت «portal circulation includes» في السؤال → اختار «Intestinal capillaries to sinusoids of liver»",
+"id": "a64",
+"n": "61",
+"i": 64
+},
+{
+"sec": "mov",
+"q": "In the anatomical position, the palms are facing in which of the following?",
+"o": [
+"Medially",
+"Laterally",
+"Forwards",
+"Backwards"
+],
+"a": 2,
+"ex": "في الوضع التشريحي (anatomical position) الجسم واقف، الكفين (palms) بيبقوا لقدام أي facing forwards، مش لفوق ولا لتحت. لو الكف لفوق دي حركة مش وضع.",
+"terms": [
+[
+"anatomical position",
+"الوضع التشريحي"
+],
+[
+"palm",
+"راحة اليد"
+],
+[
+"facing forwards",
+"متجه لقدام"
+]
+],
+"bs": "لو شفت «anatomical position palms» في السؤال → اختار «Forwards»",
+"id": "b0",
+"n": "1",
+"i": 65
+},
+{
+"sec": "mov",
+"q": "Which of the following planes divides the body into right and left equal parts?",
+"o": [
+"Median (mid sagittal)",
+"Transverse",
+"Coronal",
+"Oblique"
+],
+"a": 0,
+"ex": "المستوى اللي بيقسم الجسم لنصين متساويين يمين وشمال هو المستوى المتوسط (median / mid-sagittal plane). أي مستوى موازي ليه بس مش في النص اسمه paramedian أو parasagittal.",
+"terms": [
+[
+"median plane",
+"المستوى المتوسط"
+],
+[
+"sagittal",
+"سهمي"
+],
+[
+"paramedian",
+"جانب المتوسط"
+]
+],
+"bs": null,
+"id": "b1",
+"n": "2",
+"i": 66
+},
+{
+"sec": "mov",
+"q": "Which of the following planes divides the body into anterior and posterior parts:",
+"o": [
+"Midsagittal",
+"Parasagittal",
+"Axial",
+"Coronal"
+],
+"a": 3,
+"ex": "المستوى الإكليلي (coronal plane) بيقسم الجسم لقدام وورا (anterior and posterior). المستوى المستعرض (transverse) بيقسمه فوق وتحت.",
+"terms": [
+[
+"coronal plane",
+"المستوى الإكليلي"
+],
+[
+"anterior",
+"أمامي"
+],
+[
+"posterior",
+"خلفي"
+]
+],
+"bs": "لو شفت «following planes divides» في السؤال → اختار «Coronal»",
+"id": "b2",
+"n": "3",
+"i": 67
+},
+{
+"sec": "mov",
+"q": "Which of the following position the ring finger is related to the thumb?",
+"o": [
+"Medial",
+"Lateral",
+"Median",
+"Distal"
+],
+"a": 0,
+"ex": "البنصر (ring finger) جنب الوسط، فبالنسبة للإبهام (thumb) هو medial أي ناحية خط الوسط. الإبهام نفسه هو الأبعد عن الوسط (lateral).",
+"terms": [
+[
+"ring finger",
+"البنصر"
+],
+[
+"thumb",
+"الإبهام"
+],
+[
+"medial",
+"إنسي / ناحية الوسط"
+]
+],
+"bs": "لو شفت «following position ring» في السؤال → اختار «Medial»",
+"id": "b3",
+"n": "4",
+"i": 68
+},
+{
+"sec": "mov",
+"q": "Which of the following term that defines the position of the elbow in comparison to the wrist is?",
+"o": [
+"Proximal",
+"Distal",
+"Dorsal",
+"Ventral"
+],
+"a": 0,
+"ex": "الكوع (elbow) أقرب للجسم من الرسغ (wrist)، فنقول عليه proximal والرسغ distal. proximal = أقرب للجذر، distal = أبعد عنه.",
+"terms": [
+[
+"proximal",
+"قريب من الجذر"
+],
+[
+"distal",
+"بعيد عن الجذر"
+],
+[
+"wrist",
+"الرسغ"
+]
+],
+"bs": null,
+"id": "b4",
+"n": "5",
+"i": 69
+},
+{
+"sec": "mov",
+"q": "Which of the following movement means approximation of two surfaces?",
+"o": [
+"Extension",
+"Adduction",
+"Abduction",
+"Flexion"
+],
+"a": 3,
+"ex": "تقريب سطحين من بعض (approximation of two surfaces) هو الثني (flexion). العكس extension. الاتجاه ناحية خط الوسط اسمه adduction.",
+"terms": [
+[
+"flexion",
+"ثني"
+],
+[
+"extension",
+"بسط"
+],
+[
+"approximation",
+"تقريب"
+]
+],
+"bs": "لو شفت «following movement means» في السؤال → اختار «Flexion»",
+"id": "b5",
+"n": "6",
+"i": 70
+},
+{
+"sec": "mov",
+"q": "Which of the following is the movement of a limb towards the midline?",
+"o": [
+"Abduction",
+"Adduction",
+"Flexion",
+"Extension"
+],
+"a": 1,
+"ex": "حركة الطرف ناحية خط الوسط (midline) اسمها adduction، وبعده عنها abduction.",
+"terms": [
+[
+"adduction",
+"ضم / تقريب للوسط"
+],
+[
+"abduction",
+"تبعيد"
+],
+[
+"midline",
+"خط الوسط"
+]
+],
+"bs": "لو شفت «following movement limb» في السؤال → اختار «Adduction»",
+"id": "b6",
+"n": "7",
+"i": 71
+},
+{
+"sec": "bones",
+"q": "Growth of bones in length depends on which of the following?",
+"o": [
+"Periosteum",
+"Endosteum",
+"Epiphysis",
+"Epiphyseal plate"
+],
+"a": 3,
+"ex": "نمو العظم في الطول (growth in length) بيحصل من صفيحة النمو (epiphyseal plate) اللي بين الإيبيفيز والميتافيز. لما تقفل النمو بيقف.",
+"terms": [
+[
+"epiphyseal plate",
+"صفيحة النمو"
+],
+[
+"epiphysis",
+"نهاية العظم"
+],
+[
+"metaphysis",
+"ما بين النهايتين"
+]
+],
+"bs": null,
+"id": "b7",
+"n": "8",
+"i": 72
+},
+{
+"sec": "bones",
+"q": "Growth of bones in width depends on which of the following?",
+"o": [
+"Periosteum",
+"Endosteum",
+"Epiphysis",
+"Epiphyseal plate"
+],
+"a": 0,
+"ex": "نمو العظم في العرض (growth in width) بيحصل من السمحاق (periosteum) اللي بيرسب عظم جديد على السطح.",
+"terms": [
+[
+"periosteum",
+"السمحاق"
+],
+[
+"endosteum",
+"بطانة تجويف العظم"
+],
+[
+"appositional growth",
+"نمو بالترسيب"
+]
+],
+"bs": "لو شفت «growth bones width» في السؤال → اختار «Periosteum»",
+"id": "b8",
+"n": "9",
+"i": 73
+},
+{
+"sec": "joints",
+"q": "Which of the following is example of fibrous joint?",
+"o": [
+"Skull suture",
+"Symphysis pubis",
+"Epiphyseal plate of cartilage",
+"Superior radioulnar joint"
+],
+"a": 0,
+"ex": "المفصل الليفي (fibrous joint) زي درزات الجمجمة (skull suture)، العظام متوصلة بأنسجة ليفية ومفيش حركة.",
+"terms": [
+[
+"fibrous joint",
+"مفصل ليفي"
+],
+[
+"suture",
+"درز"
+],
+[
+"syndesmosis",
+"الارتباط الليفي"
+]
+],
+"bs": "لو شفت «following example fibrous» في السؤال → اختار «Skull suture»",
+"id": "b9",
+"n": "10",
+"i": 74
+},
+{
+"sec": "joints",
+"q": "Which of the following joints is between the bones of the skull vault?",
+"o": [
+"Syndesmosis",
+"Synovial",
+"Sutures",
+"Symphysis"
+],
+"a": 2,
+"ex": "العظام اللي بتكوّن سقف الجمجمة (skull vault) بتتصل بدرزات (sutures) وهي نوع من المفاصل الليفية.",
+"terms": [
+[
+"suture",
+"درز"
+],
+[
+"skull vault",
+"سقف الجمجمة"
+],
+[
+"gomphosis",
+"المفصل السنخي"
+]
+],
+"bs": "لو شفت «following joints between» في السؤال → اختار «Sutures»",
+"id": "b10",
+"n": "11",
+"i": 75
+},
+{
+"sec": "joints",
+"q": "Which of the following is the type of shoulder joint?",
+"o": [
+"Ball & socket",
+"Ellipsoid",
+"Plane",
+"Saddle"
+],
+"a": 0,
+"ex": "مفصل الكتف (shoulder) من النوع الكروي التجويفي (ball & socket)، وده بيسمح بحركة في كل الاتجاهات.",
+"terms": [
+[
+"ball and socket",
+"كروي تجويفي"
+],
+[
+"shoulder joint",
+"مفصل الكتف"
+],
+[
+"range of motion",
+"مدى الحركة"
+]
+],
+"bs": null,
+"id": "b11",
+"n": "12",
+"i": 76
+},
+{
+"sec": "joints",
+"q": "Which of the following joints is primary cartilaginous?",
+"o": [
+"Shoulder",
+"Intervertebral disc",
+"Epiphyseal plate",
+"Inferior tibio-fibular"
+],
+"a": 2,
+"ex": "صفيحة النمو (epiphyseal plate) مفصل غضروفي أولي، غضروفها هيالي وبتتعظم بعد البلوغ.",
+"terms": [
+[
+"epiphyseal plate",
+"صفيحة النمو"
+],
+[
+"primary cartilaginous",
+"غضروفي أولي"
+],
+[
+"hyaline",
+"هيالي"
+]
+],
+"bs": "لو شفت «following joints primary» في السؤال → اختار «Epiphyseal plate»",
+"id": "b12",
+"n": "13",
+"i": 77
+},
+{
+"sec": "joints",
+"q": "Which of the following joints is hinge?",
+"o": [
+"Inferior radioulnar",
+"Elbow",
+"Wrist",
+"Sternoclavicular"
+],
+"a": 1,
+"ex": "الكوع (elbow) مفصل رزي (hinge joint)، بيسمح بالثني والبسط بس. الراديولنار العلوي والسفلي pivot.",
+"terms": [
+[
+"hinge joint",
+"مفصل رزي"
+],
+[
+"elbow",
+"الكوع"
+],
+[
+"pivot joint",
+"مفصل محوري"
+]
+],
+"bs": "لو شفت «following joints hinge» في السؤال → اختار «Elbow»",
+"id": "b13",
+"n": "14",
+"i": 78
+},
+{
+"sec": "muscles",
+"q": "Which of the following is example of strap-like muscle?",
+"o": [
+"Sartorius",
+"Quadratus lumborum",
+"Biceps brachii",
+"Temporalis"
+],
+"a": 0,
+"ex": "العضلة الشريطية (strap-like) زي العضلة الخياطية (sartorius)، طويلة ورقيقة وزي الشريط.",
+"terms": [
+[
+"strap-like",
+"شريطية"
+],
+[
+"sartorius",
+"العضلة الخياطية"
+],
+[
+"muscle shape",
+"شكل العضلة"
+]
+],
+"bs": "لو شفت «following example strap» في السؤال → اختار «Sartorius»",
+"id": "b14",
+"n": "15",
+"i": 79
+},
+{
+"sec": "muscles",
+"q": "Which of the following is example of quadrilatral muscle?",
+"o": [
+"Sartorius",
+"Quadratus lumborum",
+"Biceps brachii",
+"Temporalis"
+],
+"a": 1,
+"ex": "العضلة الرباعية الشكل (quadrangular) زي المربعة القطنية (quadratus lumborum).",
+"terms": [
+[
+"quadrangular",
+"رباعية الشكل"
+],
+[
+"quadratus lumborum",
+"المربعة القطنية"
+],
+[
+"fiber direction",
+"اتجاه الألياف"
+]
+],
+"bs": null,
+"id": "b15",
+"n": "16",
+"i": 80
+},
+{
+"sec": "muscles",
+"q": "Which of the following is example of bipennate muscle?",
+"o": [
+"Dorsal interossei",
+"Sartorius",
+"Deltoid",
+"Tibialis anterior"
+],
+"a": 0,
+"ex": "العضلة ذات الريشتين (bipennate) زي العضلة المستقيمة الفخذية (rectus femoris) والعضلات الظهرانية بين العظام (dorsal interossei): الألياف على جنبي وتر مركزي.",
+"terms": [
+[
+"bipennate",
+"ذات ريشتين"
+],
+[
+"rectus femoris",
+"المستقيمة الفخذية"
+],
+[
+"dorsal interossei",
+"الظهرانية بين العظام"
+]
+],
+"bs": null,
+"id": "b16",
+"n": "17",
+"i": 81
+},
+{
+"sec": "muscles",
+"q": "Which of the following muscles is unipennate?",
+"o": [
+"Flexor pollicis longus",
+"Sartorius",
+"Deltoid",
+"Tibialis anterior"
+],
+"a": 0,
+"ex": "العضلة ذات الريشة الواحدة (unipennate) زي القابضة الطويلة للإبهام (flexor pollicis longus): الألياف على ناحية واحدة من الوتر.",
+"terms": [
+[
+"unipennate",
+"ذات ريشة واحدة"
+],
+[
+"flexor pollicis longus",
+"القابضة الطويلة للإبهام"
+],
+[
+"tendon",
+"وتر"
+]
+],
+"bs": null,
+"id": "b17",
+"n": "18",
+"i": 82
+},
+{
+"sec": "muscles",
+"q": "Which of the following is example of circumpennate muscle?",
+"o": [
+"Flexor pollicis longus",
+"Sartorius",
+"Deltoid",
+"Tibialis anterior"
+],
+"a": 3,
+"ex": "العضلة نصف الريشية (circumpennate / semipennate) زي العضلة الظنبوبية الأمامية (tibialis anterior): الوتر في النص والألياف حواليه.",
+"terms": [
+[
+"circumpennate",
+"نصف ريشية"
+],
+[
+"tibialis anterior",
+"الظنبوبية الأمامية"
+],
+[
+"pennate",
+"ريشية"
+]
+],
+"bs": "لو شفت «following example circumpennate» في السؤال → اختار «Tibialis anterior»",
+"id": "b18",
+"n": "19",
+"i": 83
+},
+{
+"sec": "muscles",
+"q": "Which of the following is example of multipennate muscle?",
+"o": [
+"Deltoid",
+"Flexor pollicis longus",
+"Tibialis anterior",
+"Sartorius"
+],
+"a": 0,
+"ex": "العضلة متعددة الريش (multipennate) زي العضلة الدالية (deltoid): ألياف على كذا وتر.",
+"terms": [
+[
+"multipennate",
+"متعددة الريش"
+],
+[
+"deltoid",
+"الدالية"
+],
+[
+"fascicles",
+"حزم ليفية"
+]
+],
+"bs": "لو شفت «following example multipennate» في السؤال → اختار «Deltoid»",
+"id": "b19",
+"n": "20",
+"i": 84
+},
+{
+"sec": "muscles",
+"q": "Which of the following is example of triangular muscle?",
+"o": [
+"Sartorius",
+"Quadratus lumborum",
+"Biceps brachii",
+"Temporalis"
+],
+"a": 3,
+"ex": "العضلة المثلثية (triangular) زي العضلة الصدغية (temporalis): قاعدتها عريضة وبتضيق ناحية الوتر.",
+"terms": [
+[
+"triangular",
+"مثلثية"
+],
+[
+"temporalis",
+"الصدغية"
+],
+[
+"origin and insertion",
+"المنشأ والمرتكز"
+]
+],
+"bs": "لو شفت «following example triangular» في السؤال → اختار «Temporalis»",
+"id": "b20",
+"n": "21",
+"i": 85
+},
+{
+"sec": "muscles",
+"q": "Which of the following is example of circular muscle?",
+"o": [
+"Deltoid",
+"Sternocleidomastoid",
+"Orbicularis oculi",
+"Sartorius"
+],
+"a": 2,
+"ex": "العضلة الدائرية (circular) زي العضلة العينية الدائرية (orbicularis oculi) والفمية، بتقفل الفتحات.",
+"terms": [
+[
+"circular",
+"دائرية"
+],
+[
+"orbicularis oculi",
+"العينية الدائرية"
+],
+[
+"sphincter",
+"مصرة"
+]
+],
+"bs": "لو شفت «following example circular» في السؤال → اختار «Orbicularis oculi»",
+"id": "b21",
+"n": "22",
+"i": 86
+},
+{
+"sec": "vessels",
+"q": "Which of the following is a functional end artery?",
+"o": [
+"Central retinal artery",
+"Coronary arteries",
+"Splenic artery",
+"Vasa recta of intestine"
+],
+"a": 0,
+"ex": "الشريان الانتهائي الوظيفي (functional end artery) هو شريان بيسد لوحده وبيموت الجزء اللي بيغذيه، زي الشرايين التاجية (coronary arteries) والطحالي.",
+"terms": [
+[
+"functional end artery",
+"شريان انتهائي وظيفي"
+],
+[
+"coronary arteries",
+"الشرايين التاجية"
+],
+[
+"infarction",
+"احتشاء"
+]
+],
+"bs": "لو شفت «following functional artery» في السؤال → اختار «Central retinal artery»",
+"id": "b22",
+"n": "23",
+"i": 87
+},
+{
+"sec": "vessels",
+"q": "Blood transported by the pulmonary veins returns to which of the following?",
+"o": [
+"Left atrium",
+"Right atrium",
+"Right ventricle",
+"Left ventricle"
+],
+"a": 0,
+"ex": "الأوردة الرئوية (pulmonary veins) بترجع الدم المؤكسج للقلب في الأذين الأيسر (left atrium)، عشان كده هي الأوردة الوحيدة اللي بتشيل دم مؤكسج.",
+"terms": [
+[
+"pulmonary veins",
+"الأوردة الرئوية"
+],
+[
+"left atrium",
+"الأذين الأيسر"
+],
+[
+"oxygenated blood",
+"دم مؤكسج"
+]
+],
+"bs": "لو شفت «blood transported pulmonary» في السؤال → اختار «Left atrium»",
+"id": "b23",
+"n": "24",
+"i": 88
+},
+{
+"sec": "vessels",
+"q": "Vessels that connects an artery with another artery are called which of the following?",
+"o": [
+"Anastomosis",
+"Capillary",
+"Sinusoid",
+"Vasa vasorum"
+],
+"a": 0,
+"ex": "الشريان اللي بيوصل شريان بشريان اسمه تشابك (anastomosis). لو مفيش تشابك يبقى الشريان انتهائي.",
+"terms": [
+[
+"anastomosis",
+"تشابك"
+],
+[
+"artery",
+"شريان"
+],
+[
+"end artery",
+"شريان انتهائي"
+]
+],
+"bs": "لو شفت «vessels that connects» في السؤال → اختار «Anastomosis»",
+"id": "b24",
+"n": "25",
+"i": 89
+},
+{
+"sec": "bones",
+"q": "Which of the following is the type of patella bone?",
+"o": [
+"Irregular",
+"Long",
+"Flat",
+"Sesamoid"
+],
+"a": 3,
+"ex": "العظم السمسماني (sesamoid bone) بيتكون جوّه وتر، زي الرضفة (patella) اللي في وتر العضلة الرباعية.",
+"terms": [
+[
+"sesamoid bone",
+"عظم سمسماني"
+],
+[
+"patella",
+"الرضفة"
+],
+[
+"tendon",
+"وتر"
+]
+],
+"bs": "لو شفت «following type patella» في السؤال → اختار «Sesamoid»",
+"id": "b25",
+"n": "26",
+"i": 90
+},
+{
+"sec": "other",
+"q": "A structure inside a cavity means which of the following:",
+"o": [
+"External to it",
+"Internal to it",
+"Superficial to it",
+"Behind to it"
+],
+"a": 1,
+"ex": "أي حاجة جوّه تجويف (inside a cavity) توصف بأنها internal، واللي بره تكون external.",
+"terms": [
+[
+"internal",
+"داخلي"
+],
+[
+"external",
+"خارجي"
+],
+[
+"cavity",
+"تجويف"
+]
+],
+"bs": "لو شفت «structure inside cavity» في السؤال → اختار «Internal to it»",
+"id": "b26",
+"n": "27",
+"i": 91
+},
+{
+"sec": "other",
+"q": "The term proximal means which of the following?",
+"o": [
+"Near the head",
+"Near the trunk",
+"Far away from the trunk",
+"Near surface of body"
+],
+"a": 1,
+"ex": "proximal يعني أقرب للجذر أو للجذع (near the trunk)، وdistal يعني أبعد عنه.",
+"terms": [
+[
+"proximal",
+"قريب من الجذع"
+],
+[
+"distal",
+"بعيد عن الجذع"
+],
+[
+"trunk",
+"الجذع"
+]
+],
+"bs": "لو شفت «term proximal means» في السؤال → اختار «Near the trunk»",
+"id": "b27",
+"n": "28",
+"i": 92
+},
+{
+"sec": "other",
+"q": "Inversion and eversion occur in which of the following?",
+"o": [
+"Hand",
+"Foot",
+"Elbow",
+"Wrist"
+],
+"a": 1,
+"ex": "الانقلاب والانبطاح (inversion and eversion) حركات في القدم (foot) بس: inversion بتلف باطن القدم للداخل، eversion للخارج.",
+"terms": [
+[
+"inversion",
+"انقلاب"
+],
+[
+"eversion",
+"انبطاح"
+],
+[
+"foot",
+"القدم"
+]
+],
+"bs": "لو شفت «inversion eversion occur» في السؤال → اختار «Foot»",
+"id": "b28",
+"n": "29",
+"i": 93
+},
+{
+"sec": "other",
+"q": "Which of the following is the Hormone of posterior pituitary?",
+"o": [
+"Oxytocin",
+"T4",
+"T3",
+"Triiodothyronine"
+],
+"a": 0,
+"ex": "الغدة النخامية الخلفية (posterior pituitary) بتفرز الأوكسيتوسين (oxytocin) والهرمون المضاد للإدرار. T3 وT4 من الغدة الدرقية.",
+"terms": [
+[
+"posterior pituitary",
+"الغدة النخامية الخلفية"
+],
+[
+"oxytocin",
+"الأوكسيتوسين"
+],
+[
+"ADH",
+"الهرمون المضاد للإدرار"
+]
+],
+"bs": "لو شفت «following hormone posterior» في السؤال → اختار «Oxytocin»",
+"id": "b29",
+"n": "30",
+"i": 94
+},
+{
+"sec": "other",
+"q": "The majority of digestion and absorption occur in which of the following?",
+"o": [
+"Duodenum",
+"Jejunum",
+"Ilium",
+"Appendix"
+],
+"a": 1,
+"ex": "أغلب الهضم والامتصاص (digestion and absorption) بيحصل في الصائم (jejunum)، وهو أطول جزء من الأمعاء الدقيقة بعد الاثنا عشر.",
+"terms": [
+[
+"jejunum",
+"الصائم"
+],
+[
+"duodenum",
+"الاثنا عشر"
+],
+[
+"absorption",
+"امتصاص"
+]
+],
+"bs": "لو شفت «majority digestion absorption» في السؤال → اختار «Jejunum»",
+"id": "b30",
+"n": "1",
+"i": 95
+},
+{
+"sec": "other",
+"q": "Appendix is a diverticulum projecting from which of the following?",
+"o": [
+"Ascending colon",
+"Caecum",
+"Ilium",
+"Sigmoid colon"
+],
+"a": 1,
+"ex": "الزائدة الدودية (appendix) نتوء (diverticulum) طالع من الأعور (caecum)، أول جزء من القولون.",
+"terms": [
+[
+"appendix",
+"الزائدة الدودية"
+],
+[
+"caecum",
+"الأعور"
+],
+[
+"diverticulum",
+"نتوء"
+]
+],
+"bs": "لو شفت «appendix diverticulum projecting» في السؤال → اختار «Caecum»",
+"id": "b31",
+"n": "2",
+"i": 96
+},
+{
+"sec": "other",
+"q": "Arteries supplying the heart are which of the following?",
+"o": [
+"Coronary",
+"Femoral",
+"Brachial",
+"Ulnar"
+],
+"a": 0,
+"ex": "الشرايين التاجية (coronary arteries) هي اللي بتغذي عضلة القلب نفسها، وطالعة من الأبهر قريب من الصمام الأبهري.",
+"terms": [
+[
+"coronary arteries",
+"الشرايين التاجية"
+],
+[
+"aorta",
+"الأبهر"
+],
+[
+"myocardium",
+"عضلة القلب"
+]
+],
+"bs": null,
+"id": "b32",
+"n": "3",
+"i": 97
+},
+{
+"sec": "other",
+"q": "Oxygenated blood is returned to the left atrium by which of the following?",
+"o": [
+"4 pulmonary veins",
+"Pulmonary artery",
+"Cephalic vein",
+"Coronary sinus"
+],
+"a": 0,
+"ex": "أربع أوردة رئوية (4 pulmonary veins) بترجع الدم المؤكسج من الرئتين للأذين الأيسر.",
+"terms": [
+[
+"pulmonary veins",
+"الأوردة الرئوية"
+],
+[
+"left atrium",
+"الأذين الأيسر"
+],
+[
+"oxygenated",
+"مؤكسج"
+]
+],
+"bs": null,
+"id": "b33",
+"n": "4",
+"i": 98
+},
+{
+"sec": "bones",
+"q": "Which of the following is an example of irregular bones:",
+"o": [
+"Vault of skull",
+"Scapula",
+"Vertebra",
+"Patella"
+],
+"a": 2,
+"ex": "العظام غير المنتظمة (irregular bones) زي الفقرات (vertebra)، شكلها غير منتظم وفيه نواتئ ومفاصل.",
+"terms": [
+[
+"irregular bone",
+"عظم غير منتظم"
+],
+[
+"vertebra",
+"فقرة"
+],
+[
+"process",
+"نتوء"
+]
+],
+"bs": "لو شفت «following example irregular» في السؤال → اختار «Vertebra»",
+"id": "b34",
+"n": "5",
+"i": 99
+},
+{
+"sec": "bones",
+"q": "Which of the following is an example of pneumatic bone:",
+"o": [
+"Scapula",
+"Vertebrae",
+"Patella",
+"Maxilla"
+],
+"a": 3,
+"ex": "العظام الهوائية (pneumatic bones) فيها تجاويف مبطنة بمخاطية وبتتصل بالأنف، زي عظم الفك العلوي (maxilla) والجبهي والوتدي. عشان كده هي موجودة في الجمجمة.",
+"terms": [
+[
+"pneumatic bone",
+"عظم هوائي"
+],
+[
+"maxilla",
+"الفك العلوي"
+],
+[
+"paranasal sinus",
+"جيوب أنفية"
+]
+],
+"bs": "لو شفت «following example pneumatic» في السؤال → اختار «Maxilla»",
+"id": "b35",
+"n": "6",
+"i": 100
+},
+{
+"sec": "other",
+"q": "Axial bones include which of the following:",
+"o": [
+"Sternum",
+"Humerus",
+"Radius",
+"Carpal bones"
+],
+"a": 0,
+"ex": "العظام المحورية (axial skeleton) هي الجمجمة والعمود الفقري والقفص الصدري، ومنها عظم القص (sternum). الهيكل الطرفي فيه العضد والكعبرة وعظام الرسغ.",
+"terms": [
+[
+"axial skeleton",
+"الهيكل المحوري"
+],
+[
+"appendicular",
+"الهيكل الطرفي"
+],
+[
+"sternum",
+"عظم القص"
+]
+],
+"bs": "لو شفت «axial bones include» في السؤال → اختار «Sternum»",
+"id": "b36",
+"n": "7",
+"i": 101
+},
+{
+"sec": "other",
+"q": "Opposition and reposition occur in which of the following:",
+"o": [
+"Forearm",
+"Foot",
+"Elbow",
+"Thumb"
+],
+"a": 3,
+"ex": "المقابلة وإعادة الوضع (opposition and reposition) حركة في الإبهام (thumb) بس، بتخليه يقابل باقي الصوابع.",
+"terms": [
+[
+"opposition",
+"مقابلة"
+],
+[
+"reposition",
+"إعادة الوضع"
+],
+[
+"thumb",
+"الإبهام"
+]
+],
+"bs": "لو شفت «opposition reposition occur» في السؤال → اختار «Thumb»",
+"id": "b37",
+"n": "8",
+"i": 102
+},
+{
+"sec": "other",
+"q": "Small intestine length is which of the following:",
+"o": [
+"20m",
+"6m",
+"12m",
+"25m"
+],
+"a": 1,
+"ex": "طول الأمعاء الدقيقة (small intestine) حوالي 6 متر (6m)، بتبدأ من الاثنا عشر وتنتهي عند الصمام اللفائفي الأعوري.",
+"terms": [
+[
+"small intestine",
+"الأمعاء الدقيقة"
+],
+[
+"ileum",
+"اللفائفي"
+],
+[
+"length",
+"الطول"
+]
+],
+"bs": "لو شفت «small intestine length» في السؤال → اختار «6m»",
+"id": "b38",
+"n": "9",
+"i": 103
+},
+{
+"sec": "other",
+"q": "The term external means which of the following:",
+"o": [
+"near to the surface",
+"deep from the surface",
+"outside a cavity",
+"inside a cavity"
+],
+"a": 2,
+"ex": "external يعني بره التجويف (outside a cavity). internal يعني جوّه التجويف. superficial وdeep بيوصفوا القرب من سطح الجسم.",
+"terms": [
+[
+"external",
+"خارجي"
+],
+[
+"internal",
+"داخلي"
+],
+[
+"cavity",
+"تجويف"
+]
+],
+"bs": "لو شفت «term external means» في السؤال → اختار «outside a cavity»",
+"id": "b39",
+"n": "10",
+"i": 104
+},
+{
+"sec": "mov",
+"q": "During turning of the key to open the door by using the right hand, the forearm undergoes which of the following action?",
+"o": [
+"Wrist flexion",
+"Wrist extension",
+"Supination",
+"Thumb abduction"
+],
+"a": 2,
+"ex": "لف المفتاح باليد اليمين بيخلي الساعد (forearm) يلف بحيث راحة اليد تبقى لفوق، وده اسمه supination. الحركة في الساعد مش في الرسغ.",
+"terms": [
+[
+"supination",
+"بطح / لف الساعد لبره"
+],
+[
+"forearm",
+"الساعد"
+],
+[
+"rotation",
+"دوران"
+]
+],
+"bs": "لو شفت «turning open door» في السؤال → اختار «Supination»",
+"id": "b40",
+"n": "11",
+"i": 105
+},
+{
+"sec": "mov",
+"q": "During an operation for removal of a swelling in the back under general anesthesia, the patient should be put in which of the following position?",
+"o": [
+"Supine",
+"Lithotomy",
+"Prone",
+"Erect"
+],
+"a": 2,
+"ex": "العمليات في الضهر (back) بتحتاج المريض ينام على وشه، وده اسمه وضع الانبطاح (prone position). supine = على الضهر، lithotomy = على الضهر والرجلين مرفوعة.",
+"terms": [
+[
+"prone",
+"منبطح / على وشه"
+],
+[
+"supine",
+"مستلقي على ظهره"
+],
+[
+"lithotomy",
+"وضع الولادة"
+]
+],
+"bs": "لو شفت «operation removal swelling» في السؤال → اختار «Prone»",
+"id": "b41",
+"n": "12",
+"i": 106
+},
+{
+"sec": "mov",
+"q": "When turning the screwdriver to loosen a screw using the right hand, the forearm undergoes which of the following position?",
+"o": [
+"Abduction",
+"Inversion",
+"Eversion",
+"Pronation"
+],
+"a": 1,
+"ex": "فك المسمار بمفك باليد اليمين معناه إن الساعد بيلف بحيث راحة اليد تبقى لتحت، وده pronation. عكسها supination.",
+"terms": [
+[
+"pronation",
+"انبطاح الساعد"
+],
+[
+"screwdriver",
+"مفك"
+],
+[
+"supination",
+"بطح"
+]
+],
+"bs": "لو شفت «turning screwdriver loosen» في السؤال → اختار «Inversion»",
+"id": "b42",
+"n": "13",
+"i": 107
+},
+{
+"sec": "skin",
+"q": "Subcutaneous fat is absent in which of the following?",
+"o": [
+"Scalp",
+"Scrotum",
+"Palm",
+"Breast"
+],
+"a": 1,
+"ex": "الدهن تحت الجلد (subcutaneous fat) مش موجود في كيس الصفن (scrotum) ولا في الجفون، لأن الأنسجة هناك رقيقة ومحتاجة مرونة.",
+"terms": [
+[
+"subcutaneous fat",
+"الدهن تحت الجلد"
+],
+[
+"scrotum",
+"كيس الصفن"
+],
+[
+"eyelids",
+"الجفون"
+]
+],
+"bs": null,
+"id": "b43",
+"n": "14",
+"i": 108
+},
+{
+"sec": "skin",
+"q": "The skin and fascia of the palms are characterized by being which of the following:",
+"o": [
+"Devoid of fat",
+"Loosely attached",
+"Thick",
+"Poorly keratinized"
+],
+"a": 2,
+"ex": "جلد راحة اليد (palm) ولفافتها بيتميزوا بالسمك (thick) وكثرة التصالب، والدهن فيها قليل ومحصور في خلايا.",
+"terms": [
+[
+"palm",
+"راحة اليد"
+],
+[
+"thick",
+"سميك"
+],
+[
+"fibrous septa",
+"حواجز ليفية"
+]
+],
+"bs": "لو شفت «skin fascia palms» في السؤال → اختار «Thick»",
+"id": "b44",
+"n": "15",
+"i": 109
+},
+{
+"sec": "skin",
+"q": "Which One of the following is a function of superficial fascia?",
+"o": [
+"Separates muscles into compartments",
+"Forms retinacula",
+"Helps in venous return",
+"Gives the body its shape"
+],
+"a": 3,
+"ex": "من وظايف اللفافة السطحية (superficial fascia) إنها بتدي الجسم شكله (gives the body its shape) وبتحفظ حرارة الجسم. تقسيم العضلات ووظيفة الأربطة والعروض وظايف اللفافة العميقة.",
+"terms": [
+[
+"superficial fascia",
+"اللفافة السطحية"
+],
+[
+"deep fascia",
+"اللفافة العميقة"
+],
+[
+"body shape",
+"شكل الجسم"
+]
+],
+"bs": "لو شفت «following function superficial» في السؤال → اختار «Gives the body its shape»",
+"id": "b45",
+"n": "16",
+"i": 110
+},
+{
+"sec": "skin",
+"q": "Fat is absent in the superficial fascia of which of the following?",
+"o": [
+"Abdomen",
+"Eyelids",
+"Back of thigh",
+"Back"
+],
+"a": 0,
+"ex": "الدهن مش موجود في اللفافة السطحية للجفون (eyelids) ولا لكيس الصفن، لأنها أنسجة رقيقة بتتحرك كتير.",
+"terms": [
+[
+"eyelids",
+"الجفون"
+],
+[
+"superficial fascia",
+"اللفافة السطحية"
+],
+[
+"fat",
+"دهن"
+]
+],
+"bs": "لو شفت «absent superficial fascia» في السؤال → اختار «Abdomen»",
+"id": "b46",
+"n": "17",
+"i": 111
+},
+{
+"sec": "other",
+"q": "Which of the following is responsible for transportation of the sperms from epididymis?",
+"o": [
+"Seminefrous tubules",
+"Vas defferens",
+"Seminal vesicle",
+"Ejaculatory duct"
+],
+"a": 1,
+"ex": "الوعاء الناقل (vas deferens) هو اللي بينقل الحيوانات المنوية من البربخ (epididymis) للحبل المنوي.",
+"terms": [
+[
+"vas deferens",
+"الوعاء الناقل"
+],
+[
+"epididymis",
+"البربخ"
+],
+[
+"sperm",
+"حيوانات منوية"
+]
+],
+"bs": "لو شفت «following responsible transportation» في السؤال → اختار «Vas defferens»",
+"id": "b47",
+"n": "18",
+"i": 112
+},
+{
+"sec": "other",
+"q": "Which of the following hormone is secreted by the testis?",
+"o": [
+"Estrogen",
+"Progesterone",
+"Testosterone",
+"Parathormone"
+],
+"a": 2,
+"ex": "الخصية (testis) بتفرز التستوستيرون (testosterone) من خلايا ليدج، وهو الهرمون الذكري المسؤول عن الصفات الجنسية الثانوية.",
+"terms": [
+[
+"testis",
+"الخصية"
+],
+[
+"testosterone",
+"التستوستيرون"
+],
+[
+"Leydig cells",
+"خلايا ليدج"
+]
+],
+"bs": "لو شفت «following hormone secreted» في السؤال → اختار «Testosterone»",
+"id": "b48",
+"n": "19",
+"i": 113
+},
+{
+"sec": "other",
+"q": "Which of the following muscle responsible for the contractions of the uterus?",
+"o": [
+"Myometrium",
+"Levator anii",
+"Iliacus",
+"Iliopsoas"
+],
+"a": 0,
+"ex": "عضلة الرحم (myometrium) هي الطبقة العضلية اللي بتعمل انقباضات الرحم، وليست العضلة الرافعة للشرج.",
+"terms": [
+[
+"myometrium",
+"عضلة الرحم"
+],
+[
+"uterus",
+"الرحم"
+],
+[
+"contraction",
+"انقباض"
+]
+],
+"bs": "لو شفت «following muscle responsible» في السؤال → اختار «Myometrium»",
+"id": "b49",
+"n": "20",
+"i": 114
+},
+{
+"sec": "mov",
+"q": "In the anatomical position, the palms are facing in which of the following?",
+"o": [
+"Medially",
+"Laterally",
+"Forwards",
+"Backwards"
+],
+"a": 0,
+"ex": "في الوضع التشريحي (anatomical position) الجسم واقف، الكفين (palms) بيبقوا لقدام أي facing forwards، مش لفوق ولا لتحت. لو الكف لفوق دي حركة مش وضع.",
+"terms": [
+[
+"anatomical position",
+"الوضع التشريحي"
+],
+[
+"palm",
+"راحة اليد"
+],
+[
+"facing forwards",
+"متجه لقدام"
+]
+],
+"bs": "لو شفت «anatomical position palms» في السؤال → اختار «Medially»",
+"id": "b50",
+"n": "21",
+"i": 115
+},
+{
+"sec": "mov",
+"q": "Which of the following planes divides the body into right and left equal parts?",
+"o": [
+"Median (mid sagittal)",
+"Transverse",
+"Coronal",
+"Oblique"
+],
+"a": 0,
+"ex": "المستوى اللي بيقسم الجسم لنصين متساويين يمين وشمال هو المستوى المتوسط (median / mid-sagittal plane). أي مستوى موازي ليه بس مش في النص اسمه paramedian أو parasagittal.",
+"terms": [
+[
+"median plane",
+"المستوى المتوسط"
+],
+[
+"sagittal",
+"سهمي"
+],
+[
+"paramedian",
+"جانب المتوسط"
+]
+],
+"bs": null,
+"id": "b51",
+"n": "22",
+"i": 116
+},
+{
+"sec": "mov",
+"q": "Which of the following planes divides the body into anterior and posterior parts:",
+"o": [
+"Midsagittal",
+"Parasagittal",
+"Axial",
+"Coronal"
+],
+"a": 3,
+"ex": "المستوى الإكليلي (coronal plane) بيقسم الجسم لقدام وورا (anterior and posterior). المستوى المستعرض (transverse) بيقسمه فوق وتحت.",
+"terms": [
+[
+"coronal plane",
+"المستوى الإكليلي"
+],
+[
+"anterior",
+"أمامي"
+],
+[
+"posterior",
+"خلفي"
+]
+],
+"bs": "لو شفت «following planes divides» في السؤال → اختار «Coronal»",
+"id": "b52",
+"n": "23",
+"i": 117
+},
+{
+"sec": "mov",
+"q": "Which of the following position the ring finger is related to the thumb?",
+"o": [
+"Medial",
+"Lateral",
+"Median",
+"Distal"
+],
+"a": 0,
+"ex": "البنصر (ring finger) جنب الوسط، فبالنسبة للإبهام (thumb) هو medial أي ناحية خط الوسط. الإبهام نفسه هو الأبعد عن الوسط (lateral).",
+"terms": [
+[
+"ring finger",
+"البنصر"
+],
+[
+"thumb",
+"الإبهام"
+],
+[
+"medial",
+"إنسي / ناحية الوسط"
+]
+],
+"bs": "لو شفت «following position ring» في السؤال → اختار «Medial»",
+"id": "b53",
+"n": "24",
+"i": 118
+},
+{
+"sec": "mov",
+"q": "Which of the following term that defines the position of the elbow in comparison to the wrist is?",
+"o": [
+"Proximal",
+"Distal",
+"Dorsal",
+"Ventral"
+],
+"a": 0,
+"ex": "الكوع (elbow) أقرب للجسم من الرسغ (wrist)، فنقول عليه proximal والرسغ distal. proximal = أقرب للجذر، distal = أبعد عنه.",
+"terms": [
+[
+"proximal",
+"قريب من الجذر"
+],
+[
+"distal",
+"بعيد عن الجذر"
+],
+[
+"wrist",
+"الرسغ"
+]
+],
+"bs": null,
+"id": "b54",
+"n": "25",
+"i": 119
+},
+{
+"sec": "mov",
+"q": "Which of the following movement means approximation of two surfaces?",
+"o": [
+"Extension",
+"Adduction",
+"Abduction",
+"Flexion"
+],
+"a": 3,
+"ex": "تقريب سطحين من بعض (approximation of two surfaces) هو الثني (flexion). العكس extension. الاتجاه ناحية خط الوسط اسمه adduction.",
+"terms": [
+[
+"flexion",
+"ثني"
+],
+[
+"extension",
+"بسط"
+],
+[
+"approximation",
+"تقريب"
+]
+],
+"bs": "لو شفت «following movement means» في السؤال → اختار «Flexion»",
+"id": "b55",
+"n": "26",
+"i": 120
+},
+{
+"sec": "mov",
+"q": "Which of the following is the movement of a limb towards the midline?",
+"o": [
+"Abduction",
+"Adduction",
+"Flexion",
+"Extension"
+],
+"a": 1,
+"ex": "حركة الطرف ناحية خط الوسط (midline) اسمها adduction، وبعده عنها abduction.",
+"terms": [
+[
+"adduction",
+"ضم / تقريب للوسط"
+],
+[
+"abduction",
+"تبعيد"
+],
+[
+"midline",
+"خط الوسط"
+]
+],
+"bs": "لو شفت «following movement limb» في السؤال → اختار «Adduction»",
+"id": "b56",
+"n": "27",
+"i": 121
+},
+{
+"sec": "bones",
+"q": "Growth of bones in length depends on which of the following?",
+"o": [
+"Periosteum",
+"Endosteum",
+"Epiphysis",
+"Epiphyseal plate"
+],
+"a": 3,
+"ex": "نمو العظم في الطول (growth in length) بيحصل من صفيحة النمو (epiphyseal plate) اللي بين الإيبيفيز والميتافيز. لما تقفل النمو بيقف.",
+"terms": [
+[
+"epiphyseal plate",
+"صفيحة النمو"
+],
+[
+"epiphysis",
+"نهاية العظم"
+],
+[
+"metaphysis",
+"ما بين النهايتين"
+]
+],
+"bs": null,
+"id": "b57",
+"n": "28",
+"i": 122
+},
+{
+"sec": "bones",
+"q": "Growth of bones in width depends on which of the following?",
+"o": [
+"Periosteum",
+"Endosteum",
+"Epiphysis",
+"Epiphyseal plate"
+],
+"a": 0,
+"ex": "نمو العظم في العرض (growth in width) بيحصل من السمحاق (periosteum) اللي بيرسب عظم جديد على السطح.",
+"terms": [
+[
+"periosteum",
+"السمحاق"
+],
+[
+"endosteum",
+"بطانة تجويف العظم"
+],
+[
+"appositional growth",
+"نمو بالترسيب"
+]
+],
+"bs": "لو شفت «growth bones width» في السؤال → اختار «Periosteum»",
+"id": "b58",
+"n": "29",
+"i": 123
+},
+{
+"sec": "joints",
+"q": "Which of the following is example of fibrous joint?",
+"o": [
+"Skull suture",
+"Symphysis pubis",
+"Epiphyseal plate of cartilage",
+"Superior radioulnar joint"
+],
+"a": 0,
+"ex": "المفصل الليفي (fibrous joint) زي درزات الجمجمة (skull suture)، العظام متوصلة بأنسجة ليفية ومفيش حركة.",
+"terms": [
+[
+"fibrous joint",
+"مفصل ليفي"
+],
+[
+"suture",
+"درز"
+],
+[
+"syndesmosis",
+"الارتباط الليفي"
+]
+],
+"bs": "لو شفت «following example fibrous» في السؤال → اختار «Skull suture»",
+"id": "b59",
+"n": "30",
+"i": 124
+}
+]
+};
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.APP_DATA;
+  var QS = DATA.questions;
+  var SECS = DATA.sections;
+  var KEY = 'ga-mcq-v1';
+
+  var SEC_NAME = {};
+  SECS.forEach(function (s) { SEC_NAME[s[0]] = s[1]; });
+
+  var state = {
+    view: 'quiz',
+    filter: 'all',
+    answers: {},
+    cur: { quiz: 0, bsm: 0 }
+  };
+
+  var el = {};
+  ['tabQuiz', 'tabBsm', 'tabMistakes', 'bsmBadge', 'mistakeBadge', 'counter', 'answeredCount',
+   'progressFill', 'quizView', 'bsmView', 'mistakesView', 'sectionFilters', 'qChip', 'qSec', 'qSource',
+   'qText', 'options', 'feedback', 'studyBlock', 'termsList', 'explainText', 'basmaCard', 'basmaText',
+   'bChip', 'bSec', 'bText', 'bOptions', 'bFeedback', 'bStudy', 'bBasma', 'bsmWrap', 'bsmSummary',
+   'mistakesSummary', 'mistakesList', 'navbar', 'prevBtn', 'nextBtn', 'clearModal', 'cancelClear',
+   'confirmClear', 'toast', 'aboutModal', 'aboutClose', 'aboutBtn', 'clearBtn'].forEach(function (id) {
+    el[id] = document.getElementById(id);
+  });
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (s && typeof s === 'object') {
+        state.answers = s.answers || {};
+        state.cur = s.cur || state.cur;
+        state.filter = s.filter || 'all';
+        state.view = s.view || 'quiz';
+      }
+    } catch (e) {}
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        answers: state.answers, cur: state.cur, filter: state.filter, view: state.view
+      }));
+    } catch (e) {}
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.toast.hidden = true; }, 2200);
+  }
+
+  function filtered() {
+    if (state.filter === 'all') return QS;
+    return QS.filter(function (q) { return q.sec === state.filter; });
+  }
+
+  function bsmList() { return QS.filter(function (q) { return !!q.bs; }); }
+
+  function isWrong(q) {
+    var a = state.answers[q.id];
+    return a !== undefined && a !== q.a;
+  }
+
+  function wrongList() { return QS.filter(isWrong); }
+
+  function answeredCount() {
+    return QS.filter(function (q) { return state.answers[q.id] !== undefined; }).length;
+  }
+
+  function correctCount() {
+    return QS.filter(function (q) { return state.answers[q.id] === q.a; }).length;
+  }
+
+  function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
+
+  function paintBadges() {
+    el.bsmBadge.textContent = String(bsmList().length);
+    el.mistakeBadge.textContent = String(wrongList().length);
+  }
+
+  function paintProgress() {
+    var done = answeredCount();
+    var pct = QS.length ? Math.round((done / QS.length) * 100) : 0;
+    el.progressFill.style.width = pct + '%';
+    el.answeredCount.textContent = done + '/' + QS.length + ' متجاوب';
+    el.counter.textContent = correctCount() + ' صح · ' + wrongList().length + ' خطأ';
+  }
+
+  function setView(v) {
+    state.view = v;
+    el.quizView.hidden = v !== 'quiz';
+    el.bsmView.hidden = v !== 'bsm';
+    el.mistakesView.hidden = v !== 'mistakes';
+    el.navbar.hidden = v === 'mistakes';
+    [['tabQuiz', 'quiz'], ['tabBsm', 'bsm'], ['tabMistakes', 'mistakes']].forEach(function (p) {
+      el[p[0]].classList.toggle('is-active', p[1] === v);
+    });
+    save();
+    if (v === 'quiz') renderQuiz();
+    else if (v === 'bsm') renderBsm();
+    else renderMistakes();
+  }
+
+  function renderFilters() {
+    el.sectionFilters.innerHTML = '';
+    SECS.forEach(function (s) {
+      var n = s[0] === 'all' ? QS.length : QS.filter(function (q) { return q.sec === s[0]; }).length;
+      if (!n) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.filter === s[0] ? ' on' : '');
+      b.textContent = s[1] + ' (' + n + ')';
+      b.addEventListener('click', function () {
+        state.filter = s[0];
+        state.cur.quiz = 0;
+        save();
+        renderFilters();
+        renderQuiz();
+      });
+      el.sectionFilters.appendChild(b);
+    });
+  }
+
+  function optionButtons(container, q, chosen, onPick) {
+    container.innerHTML = '';
+    q.o.forEach(function (text, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      var lab = document.createElement('span');
+      lab.className = 'opt-k';
+      lab.textContent = String.fromCharCode(65 + k);
+      var tx = document.createElement('span');
+      tx.className = 'opt-t';
+      tx.textContent = text;
+      b.appendChild(lab);
+      b.appendChild(tx);
+      if (chosen !== undefined) {
+        b.disabled = true;
+        if (k === q.a) b.classList.add('correct');
+        else if (k === chosen) b.classList.add('wrong');
+        if (k === chosen && k === q.a) b.classList.add('correct');
+      }
+      b.addEventListener('click', function () { onPick(k); });
+      container.appendChild(b);
+    });
+  }
+
+  function renderQuiz() {
+    var list = filtered();
+    if (!list.length) return;
+    var i = clamp(state.cur.quiz || 0, 0, list.length - 1);
+    state.cur.quiz = i;
+    var q = list[i];
+    var chosen = state.answers[q.id];
+
+    el.qChip.textContent = 'Q' + q.i;
+    el.qSec.textContent = SEC_NAME[q.sec] || '';
+    el.qSource.hidden = false;
+    el.qText.textContent = q.q;
+    optionButtons(el.options, q, chosen, function (k) { pick(q, k); });
+
+    if (chosen === undefined) {
+      el.feedback.textContent = '';
+      el.studyBlock.hidden = true;
+    } else {
+      el.feedback.textContent = chosen === q.a ? 'صح' : 'غلط — الصح: ' + q.o[q.a];
+      el.feedback.className = 'feedback ' + (chosen === q.a ? 'ok' : 'no');
+      paintStudy(q, chosen);
+    }
+    save();
+    paintProgress();
+  }
+
+  function paintStudy(q, chosen) {
+    el.termsList.innerHTML = '';
+    (q.terms || []).forEach(function (pair) {
+      var li = document.createElement('li');
+      var en = document.createElement('b');
+      en.textContent = pair[0];
+      var ar = document.createElement('span');
+      ar.textContent = ' = ' + pair[1];
+      li.appendChild(en);
+      li.appendChild(ar);
+      el.termsList.appendChild(li);
+    });
+    el.explainText.textContent = q.ex || '';
+    el.studyBlock.hidden = false;
+    var show = !!q.bs && chosen !== undefined;
+    el.basmaCard.hidden = !show;
+    el.basmaText.textContent = show ? q.bs : '';
+  }
+
+  function pick(q, k) {
+    if (state.answers[q.id] !== undefined) return;
+    state.answers[q.id] = k;
+    save();
+    if (state.view === 'bsm') renderBsm(); else renderQuiz();
+    paintBadges();
+    if (state.view === 'mistakes') renderMistakes();
+  }
+
+  function renderBsm() {
+    var list = bsmList();
+    if (!list.length) return;
+    var i = clamp(state.cur.bsm || 0, 0, list.length - 1);
+    state.cur.bsm = i;
+    var q = list[i];
+    var chosen = state.answers[q.id];
+    el.bChip.textContent = 'Q' + q.i;
+    el.bSec.textContent = SEC_NAME[q.sec] || '';
+    el.bText.textContent = q.q;
+    el.bsmSummary.textContent = list.length + ' سؤال إجابته الصح مش أطول اختيار. البصمة تظهر بعد ما تجاوب.';
+    optionButtons(el.bOptions, q, chosen, function (k) { pick(q, k); });
+    if (chosen === undefined) {
+      el.bFeedback.textContent = '';
+      el.bStudy.hidden = true;
+    } else {
+      el.bFeedback.textContent = chosen === q.a ? 'صح' : 'غلط — الصح: ' + q.o[q.a];
+      el.bFeedback.className = 'feedback ' + (chosen === q.a ? 'ok' : 'no');
+      el.bBasma.textContent = q.bs;
+      el.bStudy.hidden = false;
+    }
+    paintProgress();
+  }
+
+  function renderMistakes() {
+    var list = wrongList();
+    el.mistakesSummary.textContent = list.length
+      ? list.length + ' سؤال غلط. أول ما تحل السؤال صح بينزل من القايمة.'
+      : 'مفيش أخطاء دلوقتي.';
+    el.mistakesList.innerHTML = '';
+    list.forEach(function (q) {
+      var card = document.createElement('div');
+      card.className = 'mistake-card';
+      var h = document.createElement('p');
+      h.className = 'qtext';
+      h.textContent = 'Q' + q.i + ' · ' + q.q;
+      card.appendChild(h);
+      var opts = document.createElement('div');
+      opts.className = 'options';
+      optionButtons(opts, q, state.answers[q.id], function (k) { pick(q, k); });
+      card.appendChild(opts);
+      var fb = document.createElement('p');
+      fb.className = 'feedback bad';
+      fb.textContent = 'الصح: ' + q.o[q.a];
+      card.appendChild(fb);
+      var ex = document.createElement('p');
+      ex.className = 'explain-text';
+      ex.textContent = q.ex || '';
+      card.appendChild(ex);
+      el.mistakesList.appendChild(card);
+    });
+  }
+
+  function step(d) {
+    if (state.view === 'quiz') {
+      var list = filtered();
+      state.cur.quiz = clamp((state.cur.quiz || 0) + d, 0, list.length - 1);
+      save();
+      renderQuiz();
+    } else if (state.view === 'bsm') {
+      var bl = bsmList();
+      state.cur.bsm = clamp((state.cur.bsm || 0) + d, 0, bl.length - 1);
+      save();
+      renderBsm();
+    }
+  }
+
+  el.tabQuiz.addEventListener('click', function () { setView('quiz'); });
+  el.tabBsm.addEventListener('click', function () { setView('bsm'); });
+  el.tabMistakes.addEventListener('click', function () { setView('mistakes'); });
+  el.prevBtn.addEventListener('click', function () { step(-1); });
+  el.nextBtn.addEventListener('click', function () { step(1); });
+
+  el.aboutBtn.addEventListener('click', function () { el.aboutModal.hidden = false; });
+  el.aboutClose.addEventListener('click', function () { el.aboutModal.hidden = true; });
+  el.clearBtn.addEventListener('click', function () { el.clearModal.hidden = false; });
+  el.cancelClear.addEventListener('click', function () { el.clearModal.hidden = true; });
+  el.confirmClear.addEventListener('click', function () {
+    state.answers = {};
+    state.cur = { quiz: 0, bsm: 0 };
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    el.clearModal.hidden = true;
+    toast('تم مسح البيانات');
+    paintBadges();
+    paintProgress();
+    setView(state.view);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') step(1);
+    if (e.key === 'ArrowRight') step(-1);
+  });
+
+  load();
+  renderFilters();
+  paintBadges();
+  setView(state.view);
+})();
+
+</script>
+</body>
+</html>
