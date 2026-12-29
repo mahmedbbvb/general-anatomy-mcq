@@ -275,8 +275,6 @@ body.is-locked{overflow:hidden}
 .opt .opt-t{unicode-bidi:isolate; overflow-wrap:break-word}
 .opt.correct .opt-k{color:var(--ok-ink)}
 .opt.wrong .opt-k{color:var(--no-ink)}
-.basma-card{background:#f0fdfa; border-color:#99f6e4}
-.basma-card .study-title{color:#0f766e}
 .mistake-card{background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:12px}
 .mistake-card .qtext{font-size:15px; margin-bottom:10px}
 .mistake-card .explain-text{margin-top:8px; font-size:13.5px; color:#374151; line-height:1.6}
@@ -298,7 +296,6 @@ body.is-locked{overflow:hidden}
     </div>
     <div class="tabs">
       <button class="tab is-active" id="tabQuiz" type="button">الأسئلة</button>
-      <button class="tab" id="tabBsm" type="button">بصمجة <span class="badge" id="bsmBadge">0</span></button>
       <button class="tab" id="tabMistakes" type="button">الأخطاء <span class="badge" id="mistakeBadge">0</span></button>
     </div>
   </div>
@@ -332,10 +329,6 @@ body.is-locked{overflow:hidden}
         <div class="study-title">الشرح</div>
         <p class="explain-text" id="explainText"></p>
       </div>
-      <div class="study-card basma-card" id="basmaCard" hidden>
-        <div class="study-title">البصمة</div>
-        <p class="explain-text" id="basmaText"></p>
-      </div>
     </div>
     <div class="pagefoot">
       <a class="foot-btn hub" href="https://mahmedbbvb.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.9.8h10.2c.5 0 .9-.3.9-.8V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل المواد</span></a>
@@ -347,28 +340,6 @@ body.is-locked{overflow:hidden}
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.4 7V5.2c0-.7.6-1.2 1.2-1.2h2.8c.7 0 1.2.5 1.2 1.2V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.6 7.4l.8 11c.05.7.6 1.2 1.3 1.2h6.6c.7 0 1.25-.5 1.3-1.2l.8-11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         <span>مسح البيانات</span>
       </button>
-    </div>
-  </section>
-
-  <section id="bsmView" hidden>
-    <div class="mistakes-head">
-      <h2>بصمجة</h2>
-      <p class="muted" id="bsmSummary"></p>
-    </div>
-    <div id="bsmWrap">
-      <div class="qhead">
-        <span class="qchip" id="bChip">Q1</span>
-        <span class="qchip lec" id="bSec">…</span>
-      </div>
-      <div class="qcard"><p class="qtext" id="bText"></p></div>
-      <div class="options" id="bOptions" role="group" aria-label="الاختيارات"></div>
-      <p class="feedback" id="bFeedback" aria-live="polite"></p>
-      <div class="study" id="bStudy" hidden>
-        <div class="study-card basma-card">
-          <div class="study-title">البصمة</div>
-          <p class="explain-text" id="bBasma"></p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -401,8 +372,7 @@ body.is-locked{overflow:hidden}
     <h2 id="aboutTitle">عن التطبيق</h2>
     <p class="intro-line">مراجعة التشريح العام (BMS112): 124 سؤال اختيار من متعدد من ملف Revision بتاع الكورس.</p>
     <p class="intro-line">الإجابات زي ما هي في الملف بالظبط: الصح مكتوب بالأحمر في أول الملف، وباقي الأسئلة عندها مفتاح إجابة في الملف نفسه.</p>
-    <p class="intro-line">تحت كل سؤال بعد ما تجاوب: الكلمات المهمة (English = عربي)، شرح قصير بالمصري، والبصمة بتاعة السؤال.</p>
-    <p class="intro-line">قسم بصمجة فيه الأسئلة اللي إجابتها الصح مش أطول اختيار، عشان تفرق بينها وبين اللي بيتحل بالطول.</p>
+    <p class="intro-line">بعد كل إجابة هتلاقي الكلمات المهمة (English = عربي) وشرح قصير بالمصري.</p>
     <p class="intro-line">قسم الأخطاء بينزل منه السؤال أول ما تحله صح. إجاباتك محفوظة على الجهاز ده بس، مفيش حساب ولا سيرفر.</p>
     <div class="about-actions">
       <button id="aboutClose" type="button" class="nav-btn primary">تمام</button>
@@ -476,7 +446,6 @@ window.APP_DATA = {
 "متجه لقدام"
 ]
 ],
-"bs": "لو شفت «anatomical position palms» في السؤال → اختار «Forwards»",
 "id": "a0",
 "n": "1",
 "i": 1
@@ -506,7 +475,6 @@ window.APP_DATA = {
 "جانب المتوسط"
 ]
 ],
-"bs": "لو شفت «plane divides body» في السؤال → اختار «Median»",
 "id": "a1",
 "n": "2",
 "i": 2
@@ -536,7 +504,6 @@ window.APP_DATA = {
 "خلفي"
 ]
 ],
-"bs": "لو شفت «following planes divides» في السؤال → اختار «Coronal»",
 "id": "a2",
 "n": "3",
 "i": 3
@@ -566,7 +533,6 @@ window.APP_DATA = {
 "إنسي / ناحية الوسط"
 ]
 ],
-"bs": "لو شفت «position ring finger» في السؤال → اختار «Medial»",
 "id": "a3",
 "n": "4",
 "i": 4
@@ -596,7 +562,6 @@ window.APP_DATA = {
 "الرسغ"
 ]
 ],
-"bs": null,
 "id": "a4",
 "n": "5",
 "i": 5
@@ -626,7 +591,6 @@ window.APP_DATA = {
 "وضع الولادة"
 ]
 ],
-"bs": "لو شفت «operation removal swelling» في السؤال → اختار «Prone»",
 "id": "a5",
 "n": "6",
 "i": 6
@@ -656,7 +620,6 @@ window.APP_DATA = {
 "دوران"
 ]
 ],
-"bs": "لو شفت «turning open door» في السؤال → اختار «Supination»",
 "id": "a6",
 "n": "7",
 "i": 7
@@ -686,7 +649,6 @@ window.APP_DATA = {
 "بطح"
 ]
 ],
-"bs": "لو شفت «turning screwdriver loosen» في السؤال → اختار «Pronation»",
 "id": "a7",
 "n": "8",
 "i": 8
@@ -716,7 +678,6 @@ window.APP_DATA = {
 "انبطاح"
 ]
 ],
-"bs": null,
 "id": "a8",
 "n": "9",
 "i": 9
@@ -746,7 +707,6 @@ window.APP_DATA = {
 "تقريب"
 ]
 ],
-"bs": "لو شفت «movement approximation surfaces» في السؤال → اختار «Flexion»",
 "id": "a9",
 "n": "10",
 "i": 10
@@ -776,7 +736,6 @@ window.APP_DATA = {
 "خط الوسط"
 ]
 ],
-"bs": "لو شفت «movement limb towards» في السؤال → اختار «Adduction»",
 "id": "a10",
 "n": "11",
 "i": 11
@@ -806,7 +765,6 @@ window.APP_DATA = {
 "الإصبع الثاني"
 ]
 ],
-"bs": null,
 "id": "a11",
 "n": "12",
 "i": 12
@@ -836,7 +794,6 @@ window.APP_DATA = {
 "الطبقة القرنية"
 ]
 ],
-"bs": "لو شفت «thick skin present» في السؤال → اختار «Palm»",
 "id": "a12",
 "n": "13",
 "i": 13
@@ -866,7 +823,6 @@ window.APP_DATA = {
 "ملتصق بإحكام"
 ]
 ],
-"bs": "لو شفت «skin firmly attached» في السؤال → اختار «Scalp»",
 "id": "a13",
 "n": "14",
 "i": 14
@@ -896,7 +852,6 @@ window.APP_DATA = {
 "الجفون"
 ]
 ],
-"bs": null,
 "id": "a14",
 "n": "15",
 "i": 15
@@ -926,7 +881,6 @@ window.APP_DATA = {
 "حواجز ليفية"
 ]
 ],
-"bs": "لو شفت «skin fascia palms» في السؤال → اختار «Thick»",
 "id": "a15",
 "n": "16",
 "i": 16
@@ -956,7 +910,6 @@ window.APP_DATA = {
 "شكل الجسم"
 ]
 ],
-"bs": "لو شفت «following function superficial» في السؤال → اختار «Gives the body its shape»",
 "id": "a16",
 "n": "17",
 "i": 17
@@ -986,7 +939,6 @@ window.APP_DATA = {
 "دهن"
 ]
 ],
-"bs": "لو شفت «absent superficial fascia» في السؤال → اختار «Eyelids»",
 "id": "a17",
 "n": "18",
 "i": 18
@@ -1016,7 +968,6 @@ window.APP_DATA = {
 "ما بين النهايتين"
 ]
 ],
-"bs": null,
 "id": "a18",
 "n": "19",
 "i": 19
@@ -1046,7 +997,6 @@ window.APP_DATA = {
 "نمو بالترسيب"
 ]
 ],
-"bs": "لو شفت «growth bones width» في السؤال → اختار «Periosteum»",
 "id": "a19",
 "n": "20",
 "i": 20
@@ -1076,7 +1026,6 @@ window.APP_DATA = {
 "جيوب أنفية"
 ]
 ],
-"bs": "لو شفت «example pneumatic bone» في السؤال → اختار «Maxilla»",
 "id": "a20",
 "n": "21",
 "i": 21
@@ -1106,7 +1055,6 @@ window.APP_DATA = {
 "عظم مدمج"
 ]
 ],
-"bs": "لو شفت «scapula example bone» في السؤال → اختار «Flat»",
 "id": "a21",
 "n": "22",
 "i": 22
@@ -1136,7 +1084,6 @@ window.APP_DATA = {
 "الزورقي"
 ]
 ],
-"bs": "لو شفت «following short bone» في السؤال → اختار «Scaphoid»",
 "id": "a22",
 "n": "23",
 "i": 23
@@ -1166,7 +1113,6 @@ window.APP_DATA = {
 "نتوء"
 ]
 ],
-"bs": null,
 "id": "a23",
 "n": "24",
 "i": 24
@@ -1196,7 +1142,6 @@ window.APP_DATA = {
 "وتر"
 ]
 ],
-"bs": "لو شفت «following example sesamoid» في السؤال → اختار «Patella»",
 "id": "a24",
 "n": "25",
 "i": 25
@@ -1226,7 +1171,6 @@ window.APP_DATA = {
 "الزورقي"
 ]
 ],
-"bs": "لو شفت «following short bone» في السؤال → اختار «Carpal»",
 "id": "a25",
 "n": "26",
 "i": 26
@@ -1256,7 +1200,6 @@ window.APP_DATA = {
 "عظم مدمج"
 ]
 ],
-"bs": "لو شفت «example flat bone» في السؤال → اختار «Scapula»",
 "id": "a26",
 "n": "27",
 "i": 27
@@ -1286,7 +1229,6 @@ window.APP_DATA = {
 "جيوب أنفية"
 ]
 ],
-"bs": "لو شفت «pneumatic bones present» في السؤال → اختار «Skull»",
 "id": "a27",
 "n": "28",
 "i": 28
@@ -1316,7 +1258,6 @@ window.APP_DATA = {
 "يتعظم"
 ]
 ],
-"bs": "لو شفت «joint that liable» في السؤال → اختار «Primary cartilaginous»",
 "id": "a28",
 "n": "29",
 "i": 29
@@ -1346,7 +1287,6 @@ window.APP_DATA = {
 "الارتباط الليفي"
 ]
 ],
-"bs": "لو شفت «example fibrous joint» في السؤال → اختار «Skull suture»",
 "id": "a29",
 "n": "30",
 "i": 30
@@ -1376,7 +1316,6 @@ window.APP_DATA = {
 "المفصل السنخي"
 ]
 ],
-"bs": "لو شفت «joints between bones» في السؤال → اختار «Sutures»",
 "id": "a30",
 "n": "31",
 "i": 31
@@ -1406,7 +1345,6 @@ window.APP_DATA = {
 "زليلي"
 ]
 ],
-"bs": "لو شفت «following joints classified» في السؤال → اختار «Wrist»",
 "id": "a31",
 "n": "32",
 "i": 32
@@ -1436,7 +1374,6 @@ window.APP_DATA = {
 "مدى الحركة"
 ]
 ],
-"bs": null,
 "id": "a32",
 "n": "33",
 "i": 33
@@ -1466,7 +1403,6 @@ window.APP_DATA = {
 "حركة"
 ]
 ],
-"bs": "لو شفت «following joints doesn» في السؤال → اختار «Primary cartilaginous»",
 "id": "a33",
 "n": "34",
 "i": 34
@@ -1496,7 +1432,6 @@ window.APP_DATA = {
 "ارتفاق"
 ]
 ],
-"bs": "لو شفت «following joints secondary» في السؤال → اختار «Intervertebral disc»",
 "id": "a34",
 "n": "35",
 "i": 35
@@ -1526,7 +1461,6 @@ window.APP_DATA = {
 "هيالي"
 ]
 ],
-"bs": "لو شفت «following joints primary» في السؤال → اختار «Epiphyseal plate»",
 "id": "a35",
 "n": "36",
 "i": 36
@@ -1556,7 +1490,6 @@ window.APP_DATA = {
 "مفصل محوري"
 ]
 ],
-"bs": "لو شفت «following joints hinge» في السؤال → اختار «Elbow»",
 "id": "a36",
 "n": "37",
 "i": 37
@@ -1586,7 +1519,6 @@ window.APP_DATA = {
 "قرص"
 ]
 ],
-"bs": "لو شفت «secondary cartilaginous joints» في السؤال → اختار «White fibrocartilage»",
 "id": "a37",
 "n": "38",
 "i": 38
@@ -1616,7 +1548,6 @@ window.APP_DATA = {
 "إرادية"
 ]
 ],
-"bs": "لو شفت «following muscles striated» في السؤال → اختار «Skeletal»",
 "id": "a38",
 "n": "39",
 "i": 39
@@ -1646,7 +1577,6 @@ window.APP_DATA = {
 "مخططة"
 ]
 ],
-"bs": "لو شفت «following muscles striated» في السؤال → اختار «Cardiac»",
 "id": "a39",
 "n": "40",
 "i": 40
@@ -1676,7 +1606,6 @@ window.APP_DATA = {
 "شكل العضلة"
 ]
 ],
-"bs": "لو شفت «example strap like» في السؤال → اختار «Sartorius»",
 "id": "a40",
 "n": "41",
 "i": 41
@@ -1706,7 +1635,6 @@ window.APP_DATA = {
 "اتجاه الألياف"
 ]
 ],
-"bs": null,
 "id": "a41",
 "n": "42",
 "i": 42
@@ -1736,7 +1664,6 @@ window.APP_DATA = {
 "بطن العضلة"
 ]
 ],
-"bs": "لو شفت «example fusiform muscle» في السؤال → اختار «Biceps brachii»",
 "id": "a42",
 "n": "43",
 "i": 43
@@ -1766,7 +1693,6 @@ window.APP_DATA = {
 "الظهرانية بين العظام"
 ]
 ],
-"bs": "لو شفت «example bipennate muscle» في السؤال → اختار «Rectus femoris»",
 "id": "a43",
 "n": "44",
 "i": 44
@@ -1796,7 +1722,6 @@ window.APP_DATA = {
 "وتر"
 ]
 ],
-"bs": null,
 "id": "a44",
 "n": "45",
 "i": 45
@@ -1826,7 +1751,6 @@ window.APP_DATA = {
 "ريشية"
 ]
 ],
-"bs": "لو شفت «example circumpennate muscle» في السؤال → اختار «Tibialis anterior»",
 "id": "a45",
 "n": "46",
 "i": 46
@@ -1856,7 +1780,6 @@ window.APP_DATA = {
 "حزم ليفية"
 ]
 ],
-"bs": "لو شفت «example multipennate muscle» في السؤال → اختار «Deltoid»",
 "id": "a46",
 "n": "47",
 "i": 47
@@ -1886,7 +1809,6 @@ window.APP_DATA = {
 "المنشأ والمرتكز"
 ]
 ],
-"bs": "لو شفت «example triangular muscle» في السؤال → اختار «Temporalis»",
 "id": "a47",
 "n": "48",
 "i": 48
@@ -1916,7 +1838,6 @@ window.APP_DATA = {
 "التفاف"
 ]
 ],
-"bs": "لو شفت «example spiral muscle» في السؤال → اختار «Trapezius»",
 "id": "a48",
 "n": "49",
 "i": 49
@@ -1946,7 +1867,6 @@ window.APP_DATA = {
 "مصرة"
 ]
 ],
-"bs": "لو شفت «example circular muscle» في السؤال → اختار «Orbicularis oculi»",
 "id": "a49",
 "n": "50",
 "i": 50
@@ -1976,7 +1896,6 @@ window.APP_DATA = {
 "تقاطع"
 ]
 ],
-"bs": null,
 "id": "a50",
 "n": "51",
 "i": 51
@@ -2006,7 +1925,6 @@ window.APP_DATA = {
 "الجهاز العصبي المركزي"
 ]
 ],
-"bs": null,
 "id": "a51",
 "n": "",
 "i": 52
@@ -2036,7 +1954,6 @@ window.APP_DATA = {
 "ألياف حسية"
 ]
 ],
-"bs": "لو شفت «following parts spinal» في السؤال → اختار «Ventral root»",
 "id": "a52",
 "n": "",
 "i": 53
@@ -2066,7 +1983,6 @@ window.APP_DATA = {
 "العصب الشوكي"
 ]
 ],
-"bs": "لو شفت «following parts spinal» في السؤال → اختار «Dorsal root»",
 "id": "a53",
 "n": "",
 "i": 54
@@ -2096,7 +2012,6 @@ window.APP_DATA = {
 "احتشاء"
 ]
 ],
-"bs": "لو شفت «following functional artery» في السؤال → اختار «Coronary arteries»",
 "id": "a54",
 "n": "52",
 "i": 55
@@ -2126,7 +2041,6 @@ window.APP_DATA = {
 "تشابك"
 ]
 ],
-"bs": "لو شفت «following anatomical artery» في السؤال → اختار «Central retinal»",
 "id": "a55",
 "n": "53",
 "i": 56
@@ -2156,7 +2070,6 @@ window.APP_DATA = {
 "دم مؤكسج"
 ]
 ],
-"bs": "لو شفت «blood transported pulmonary» في السؤال → اختار «Left atrium»",
 "id": "a56",
 "n": "54",
 "i": 57
@@ -2186,7 +2099,6 @@ window.APP_DATA = {
 "نخاع العظم"
 ]
 ],
-"bs": "لو شفت «region devoid lymphatics» في السؤال → اختار «Bone marrow»",
 "id": "a57",
 "n": "55",
 "i": 58
@@ -2216,7 +2128,6 @@ window.APP_DATA = {
 "نخاع العظم"
 ]
 ],
-"bs": "لو شفت «following structures lacks» في السؤال → اختار «Epidermi»",
 "id": "a58",
 "n": "56",
 "i": 59
@@ -2246,7 +2157,6 @@ window.APP_DATA = {
 "نخاع العظم"
 ]
 ],
-"bs": "لو شفت «site lacking lymphatics» في السؤال → اختار «Brain»",
 "id": "a59",
 "n": "57",
 "i": 60
@@ -2276,7 +2186,6 @@ window.APP_DATA = {
 "الجلد"
 ]
 ],
-"bs": null,
 "id": "a60",
 "n": "58",
 "i": 61
@@ -2306,7 +2215,6 @@ window.APP_DATA = {
 "البطين الأيمن"
 ]
 ],
-"bs": null,
 "id": "a62",
 "n": "",
 "i": 62
@@ -2336,7 +2244,6 @@ window.APP_DATA = {
 "شريان انتهائي"
 ]
 ],
-"bs": "لو شفت «vessel that connects» في السؤال → اختار «Anastomosis»",
 "id": "a63",
 "n": "60",
 "i": 63
@@ -2366,7 +2273,6 @@ window.APP_DATA = {
 "جيوب الكبد"
 ]
 ],
-"bs": "لو شفت «portal circulation includes» في السؤال → اختار «Intestinal capillaries to sinusoids of liver»",
 "id": "a64",
 "n": "61",
 "i": 64
@@ -2396,7 +2302,6 @@ window.APP_DATA = {
 "متجه لقدام"
 ]
 ],
-"bs": "لو شفت «anatomical position palms» في السؤال → اختار «Forwards»",
 "id": "b0",
 "n": "1",
 "i": 65
@@ -2426,7 +2331,6 @@ window.APP_DATA = {
 "جانب المتوسط"
 ]
 ],
-"bs": null,
 "id": "b1",
 "n": "2",
 "i": 66
@@ -2456,7 +2360,6 @@ window.APP_DATA = {
 "خلفي"
 ]
 ],
-"bs": "لو شفت «following planes divides» في السؤال → اختار «Coronal»",
 "id": "b2",
 "n": "3",
 "i": 67
@@ -2486,7 +2389,6 @@ window.APP_DATA = {
 "إنسي / ناحية الوسط"
 ]
 ],
-"bs": "لو شفت «following position ring» في السؤال → اختار «Medial»",
 "id": "b3",
 "n": "4",
 "i": 68
@@ -2516,7 +2418,6 @@ window.APP_DATA = {
 "الرسغ"
 ]
 ],
-"bs": null,
 "id": "b4",
 "n": "5",
 "i": 69
@@ -2546,7 +2447,6 @@ window.APP_DATA = {
 "تقريب"
 ]
 ],
-"bs": "لو شفت «following movement means» في السؤال → اختار «Flexion»",
 "id": "b5",
 "n": "6",
 "i": 70
@@ -2576,7 +2476,6 @@ window.APP_DATA = {
 "خط الوسط"
 ]
 ],
-"bs": "لو شفت «following movement limb» في السؤال → اختار «Adduction»",
 "id": "b6",
 "n": "7",
 "i": 71
@@ -2606,7 +2505,6 @@ window.APP_DATA = {
 "ما بين النهايتين"
 ]
 ],
-"bs": null,
 "id": "b7",
 "n": "8",
 "i": 72
@@ -2636,7 +2534,6 @@ window.APP_DATA = {
 "نمو بالترسيب"
 ]
 ],
-"bs": "لو شفت «growth bones width» في السؤال → اختار «Periosteum»",
 "id": "b8",
 "n": "9",
 "i": 73
@@ -2666,7 +2563,6 @@ window.APP_DATA = {
 "الارتباط الليفي"
 ]
 ],
-"bs": "لو شفت «following example fibrous» في السؤال → اختار «Skull suture»",
 "id": "b9",
 "n": "10",
 "i": 74
@@ -2696,7 +2592,6 @@ window.APP_DATA = {
 "المفصل السنخي"
 ]
 ],
-"bs": "لو شفت «following joints between» في السؤال → اختار «Sutures»",
 "id": "b10",
 "n": "11",
 "i": 75
@@ -2726,7 +2621,6 @@ window.APP_DATA = {
 "مدى الحركة"
 ]
 ],
-"bs": null,
 "id": "b11",
 "n": "12",
 "i": 76
@@ -2756,7 +2650,6 @@ window.APP_DATA = {
 "هيالي"
 ]
 ],
-"bs": "لو شفت «following joints primary» في السؤال → اختار «Epiphyseal plate»",
 "id": "b12",
 "n": "13",
 "i": 77
@@ -2786,7 +2679,6 @@ window.APP_DATA = {
 "مفصل محوري"
 ]
 ],
-"bs": "لو شفت «following joints hinge» في السؤال → اختار «Elbow»",
 "id": "b13",
 "n": "14",
 "i": 78
@@ -2816,7 +2708,6 @@ window.APP_DATA = {
 "شكل العضلة"
 ]
 ],
-"bs": "لو شفت «following example strap» في السؤال → اختار «Sartorius»",
 "id": "b14",
 "n": "15",
 "i": 79
@@ -2846,7 +2737,6 @@ window.APP_DATA = {
 "اتجاه الألياف"
 ]
 ],
-"bs": null,
 "id": "b15",
 "n": "16",
 "i": 80
@@ -2876,7 +2766,6 @@ window.APP_DATA = {
 "الظهرانية بين العظام"
 ]
 ],
-"bs": null,
 "id": "b16",
 "n": "17",
 "i": 81
@@ -2906,7 +2795,6 @@ window.APP_DATA = {
 "وتر"
 ]
 ],
-"bs": null,
 "id": "b17",
 "n": "18",
 "i": 82
@@ -2936,7 +2824,6 @@ window.APP_DATA = {
 "ريشية"
 ]
 ],
-"bs": "لو شفت «following example circumpennate» في السؤال → اختار «Tibialis anterior»",
 "id": "b18",
 "n": "19",
 "i": 83
@@ -2966,7 +2853,6 @@ window.APP_DATA = {
 "حزم ليفية"
 ]
 ],
-"bs": "لو شفت «following example multipennate» في السؤال → اختار «Deltoid»",
 "id": "b19",
 "n": "20",
 "i": 84
@@ -2996,7 +2882,6 @@ window.APP_DATA = {
 "المنشأ والمرتكز"
 ]
 ],
-"bs": "لو شفت «following example triangular» في السؤال → اختار «Temporalis»",
 "id": "b20",
 "n": "21",
 "i": 85
@@ -3026,7 +2911,6 @@ window.APP_DATA = {
 "مصرة"
 ]
 ],
-"bs": "لو شفت «following example circular» في السؤال → اختار «Orbicularis oculi»",
 "id": "b21",
 "n": "22",
 "i": 86
@@ -3056,7 +2940,6 @@ window.APP_DATA = {
 "احتشاء"
 ]
 ],
-"bs": "لو شفت «following functional artery» في السؤال → اختار «Central retinal artery»",
 "id": "b22",
 "n": "23",
 "i": 87
@@ -3086,7 +2969,6 @@ window.APP_DATA = {
 "دم مؤكسج"
 ]
 ],
-"bs": "لو شفت «blood transported pulmonary» في السؤال → اختار «Left atrium»",
 "id": "b23",
 "n": "24",
 "i": 88
@@ -3116,7 +2998,6 @@ window.APP_DATA = {
 "شريان انتهائي"
 ]
 ],
-"bs": "لو شفت «vessels that connects» في السؤال → اختار «Anastomosis»",
 "id": "b24",
 "n": "25",
 "i": 89
@@ -3146,7 +3027,6 @@ window.APP_DATA = {
 "وتر"
 ]
 ],
-"bs": "لو شفت «following type patella» في السؤال → اختار «Sesamoid»",
 "id": "b25",
 "n": "26",
 "i": 90
@@ -3176,7 +3056,6 @@ window.APP_DATA = {
 "تجويف"
 ]
 ],
-"bs": "لو شفت «structure inside cavity» في السؤال → اختار «Internal to it»",
 "id": "b26",
 "n": "27",
 "i": 91
@@ -3206,7 +3085,6 @@ window.APP_DATA = {
 "الجذع"
 ]
 ],
-"bs": "لو شفت «term proximal means» في السؤال → اختار «Near the trunk»",
 "id": "b27",
 "n": "28",
 "i": 92
@@ -3236,7 +3114,6 @@ window.APP_DATA = {
 "القدم"
 ]
 ],
-"bs": "لو شفت «inversion eversion occur» في السؤال → اختار «Foot»",
 "id": "b28",
 "n": "29",
 "i": 93
@@ -3266,7 +3143,6 @@ window.APP_DATA = {
 "الهرمون المضاد للإدرار"
 ]
 ],
-"bs": "لو شفت «following hormone posterior» في السؤال → اختار «Oxytocin»",
 "id": "b29",
 "n": "30",
 "i": 94
@@ -3296,7 +3172,6 @@ window.APP_DATA = {
 "امتصاص"
 ]
 ],
-"bs": "لو شفت «majority digestion absorption» في السؤال → اختار «Jejunum»",
 "id": "b30",
 "n": "1",
 "i": 95
@@ -3326,7 +3201,6 @@ window.APP_DATA = {
 "نتوء"
 ]
 ],
-"bs": "لو شفت «appendix diverticulum projecting» في السؤال → اختار «Caecum»",
 "id": "b31",
 "n": "2",
 "i": 96
@@ -3356,7 +3230,6 @@ window.APP_DATA = {
 "عضلة القلب"
 ]
 ],
-"bs": null,
 "id": "b32",
 "n": "3",
 "i": 97
@@ -3386,7 +3259,6 @@ window.APP_DATA = {
 "مؤكسج"
 ]
 ],
-"bs": null,
 "id": "b33",
 "n": "4",
 "i": 98
@@ -3416,7 +3288,6 @@ window.APP_DATA = {
 "نتوء"
 ]
 ],
-"bs": "لو شفت «following example irregular» في السؤال → اختار «Vertebra»",
 "id": "b34",
 "n": "5",
 "i": 99
@@ -3446,7 +3317,6 @@ window.APP_DATA = {
 "جيوب أنفية"
 ]
 ],
-"bs": "لو شفت «following example pneumatic» في السؤال → اختار «Maxilla»",
 "id": "b35",
 "n": "6",
 "i": 100
@@ -3476,7 +3346,6 @@ window.APP_DATA = {
 "عظم القص"
 ]
 ],
-"bs": "لو شفت «axial bones include» في السؤال → اختار «Sternum»",
 "id": "b36",
 "n": "7",
 "i": 101
@@ -3506,7 +3375,6 @@ window.APP_DATA = {
 "الإبهام"
 ]
 ],
-"bs": "لو شفت «opposition reposition occur» في السؤال → اختار «Thumb»",
 "id": "b37",
 "n": "8",
 "i": 102
@@ -3536,7 +3404,6 @@ window.APP_DATA = {
 "الطول"
 ]
 ],
-"bs": "لو شفت «small intestine length» في السؤال → اختار «6m»",
 "id": "b38",
 "n": "9",
 "i": 103
@@ -3566,7 +3433,6 @@ window.APP_DATA = {
 "تجويف"
 ]
 ],
-"bs": "لو شفت «term external means» في السؤال → اختار «outside a cavity»",
 "id": "b39",
 "n": "10",
 "i": 104
@@ -3596,7 +3462,6 @@ window.APP_DATA = {
 "دوران"
 ]
 ],
-"bs": "لو شفت «turning open door» في السؤال → اختار «Supination»",
 "id": "b40",
 "n": "11",
 "i": 105
@@ -3626,7 +3491,6 @@ window.APP_DATA = {
 "وضع الولادة"
 ]
 ],
-"bs": "لو شفت «operation removal swelling» في السؤال → اختار «Prone»",
 "id": "b41",
 "n": "12",
 "i": 106
@@ -3656,7 +3520,6 @@ window.APP_DATA = {
 "بطح"
 ]
 ],
-"bs": "لو شفت «turning screwdriver loosen» في السؤال → اختار «Inversion»",
 "id": "b42",
 "n": "13",
 "i": 107
@@ -3686,7 +3549,6 @@ window.APP_DATA = {
 "الجفون"
 ]
 ],
-"bs": null,
 "id": "b43",
 "n": "14",
 "i": 108
@@ -3716,7 +3578,6 @@ window.APP_DATA = {
 "حواجز ليفية"
 ]
 ],
-"bs": "لو شفت «skin fascia palms» في السؤال → اختار «Thick»",
 "id": "b44",
 "n": "15",
 "i": 109
@@ -3746,7 +3607,6 @@ window.APP_DATA = {
 "شكل الجسم"
 ]
 ],
-"bs": "لو شفت «following function superficial» في السؤال → اختار «Gives the body its shape»",
 "id": "b45",
 "n": "16",
 "i": 110
@@ -3776,7 +3636,6 @@ window.APP_DATA = {
 "دهن"
 ]
 ],
-"bs": "لو شفت «absent superficial fascia» في السؤال → اختار «Abdomen»",
 "id": "b46",
 "n": "17",
 "i": 111
@@ -3806,7 +3665,6 @@ window.APP_DATA = {
 "حيوانات منوية"
 ]
 ],
-"bs": "لو شفت «following responsible transportation» في السؤال → اختار «Vas defferens»",
 "id": "b47",
 "n": "18",
 "i": 112
@@ -3836,7 +3694,6 @@ window.APP_DATA = {
 "خلايا ليدج"
 ]
 ],
-"bs": "لو شفت «following hormone secreted» في السؤال → اختار «Testosterone»",
 "id": "b48",
 "n": "19",
 "i": 113
@@ -3866,7 +3723,6 @@ window.APP_DATA = {
 "انقباض"
 ]
 ],
-"bs": "لو شفت «following muscle responsible» في السؤال → اختار «Myometrium»",
 "id": "b49",
 "n": "20",
 "i": 114
@@ -3896,7 +3752,6 @@ window.APP_DATA = {
 "متجه لقدام"
 ]
 ],
-"bs": "لو شفت «anatomical position palms» في السؤال → اختار «Medially»",
 "id": "b50",
 "n": "21",
 "i": 115
@@ -3926,7 +3781,6 @@ window.APP_DATA = {
 "جانب المتوسط"
 ]
 ],
-"bs": null,
 "id": "b51",
 "n": "22",
 "i": 116
@@ -3956,7 +3810,6 @@ window.APP_DATA = {
 "خلفي"
 ]
 ],
-"bs": "لو شفت «following planes divides» في السؤال → اختار «Coronal»",
 "id": "b52",
 "n": "23",
 "i": 117
@@ -3986,7 +3839,6 @@ window.APP_DATA = {
 "إنسي / ناحية الوسط"
 ]
 ],
-"bs": "لو شفت «following position ring» في السؤال → اختار «Medial»",
 "id": "b53",
 "n": "24",
 "i": 118
@@ -4016,7 +3868,6 @@ window.APP_DATA = {
 "الرسغ"
 ]
 ],
-"bs": null,
 "id": "b54",
 "n": "25",
 "i": 119
@@ -4046,7 +3897,6 @@ window.APP_DATA = {
 "تقريب"
 ]
 ],
-"bs": "لو شفت «following movement means» في السؤال → اختار «Flexion»",
 "id": "b55",
 "n": "26",
 "i": 120
@@ -4076,7 +3926,6 @@ window.APP_DATA = {
 "خط الوسط"
 ]
 ],
-"bs": "لو شفت «following movement limb» في السؤال → اختار «Adduction»",
 "id": "b56",
 "n": "27",
 "i": 121
@@ -4106,7 +3955,6 @@ window.APP_DATA = {
 "ما بين النهايتين"
 ]
 ],
-"bs": null,
 "id": "b57",
 "n": "28",
 "i": 122
@@ -4136,7 +3984,6 @@ window.APP_DATA = {
 "نمو بالترسيب"
 ]
 ],
-"bs": "لو شفت «growth bones width» في السؤال → اختار «Periosteum»",
 "id": "b58",
 "n": "29",
 "i": 123
@@ -4166,7 +4013,6 @@ window.APP_DATA = {
 "الارتباط الليفي"
 ]
 ],
-"bs": "لو شفت «following example fibrous» في السؤال → اختار «Skull suture»",
 "id": "b59",
 "n": "30",
 "i": 124
@@ -4190,14 +4036,13 @@ window.APP_DATA = {
     view: 'quiz',
     filter: 'all',
     answers: {},
-    cur: { quiz: 0, bsm: 0 }
+    cur: { quiz: 0 }
   };
 
   var el = {};
-  ['tabQuiz', 'tabBsm', 'tabMistakes', 'bsmBadge', 'mistakeBadge', 'counter', 'answeredCount',
-   'progressFill', 'quizView', 'bsmView', 'mistakesView', 'sectionFilters', 'qChip', 'qSec', 'qSource',
-   'qText', 'options', 'feedback', 'studyBlock', 'termsList', 'explainText', 'basmaCard', 'basmaText',
-   'bChip', 'bSec', 'bText', 'bOptions', 'bFeedback', 'bStudy', 'bBasma', 'bsmWrap', 'bsmSummary',
+  ['tabQuiz', 'tabMistakes', 'mistakeBadge', 'counter', 'answeredCount',
+   'progressFill', 'quizView', 'mistakesView', 'sectionFilters', 'qChip', 'qSec', 'qSource',
+   'qText', 'options', 'feedback', 'studyBlock', 'termsList', 'explainText',
    'mistakesSummary', 'mistakesList', 'navbar', 'prevBtn', 'nextBtn', 'clearModal', 'cancelClear',
    'confirmClear', 'toast', 'aboutModal', 'aboutClose', 'aboutBtn', 'clearBtn'].forEach(function (id) {
     el[id] = document.getElementById(id);
@@ -4212,7 +4057,7 @@ window.APP_DATA = {
         state.answers = s.answers || {};
         state.cur = s.cur || state.cur;
         state.filter = s.filter || 'all';
-        state.view = s.view || 'quiz';
+        state.view = s.view === 'mistakes' ? 'mistakes' : 'quiz';
       }
     } catch (e) {}
   }
@@ -4237,8 +4082,6 @@ window.APP_DATA = {
     return QS.filter(function (q) { return q.sec === state.filter; });
   }
 
-  function bsmList() { return QS.filter(function (q) { return !!q.bs; }); }
-
   function isWrong(q) {
     var a = state.answers[q.id];
     return a !== undefined && a !== q.a;
@@ -4257,7 +4100,6 @@ window.APP_DATA = {
   function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
 
   function paintBadges() {
-    el.bsmBadge.textContent = String(bsmList().length);
     el.mistakeBadge.textContent = String(wrongList().length);
   }
 
@@ -4270,17 +4112,15 @@ window.APP_DATA = {
   }
 
   function setView(v) {
-    state.view = v;
-    el.quizView.hidden = v !== 'quiz';
-    el.bsmView.hidden = v !== 'bsm';
-    el.mistakesView.hidden = v !== 'mistakes';
-    el.navbar.hidden = v === 'mistakes';
-    [['tabQuiz', 'quiz'], ['tabBsm', 'bsm'], ['tabMistakes', 'mistakes']].forEach(function (p) {
-      el[p[0]].classList.toggle('is-active', p[1] === v);
+    state.view = v === 'mistakes' ? 'mistakes' : 'quiz';
+    el.quizView.hidden = state.view !== 'quiz';
+    el.mistakesView.hidden = state.view !== 'mistakes';
+    el.navbar.hidden = state.view === 'mistakes';
+    [['tabQuiz', 'quiz'], ['tabMistakes', 'mistakes']].forEach(function (p) {
+      el[p[0]].classList.toggle('is-active', p[1] === state.view);
     });
     save();
-    if (v === 'quiz') renderQuiz();
-    else if (v === 'bsm') renderBsm();
+    if (state.view === 'quiz') renderQuiz();
     else renderMistakes();
   }
 
@@ -4369,42 +4209,15 @@ window.APP_DATA = {
     });
     el.explainText.textContent = q.ex || '';
     el.studyBlock.hidden = false;
-    var show = !!q.bs && chosen !== undefined;
-    el.basmaCard.hidden = !show;
-    el.basmaText.textContent = show ? q.bs : '';
   }
 
   function pick(q, k, retry) {
     if (state.answers[q.id] !== undefined && !retry) return;
     state.answers[q.id] = k;
     save();
-    if (state.view === 'bsm') renderBsm(); else renderQuiz();
+    if (state.view === 'quiz') renderQuiz();
+    else renderMistakes();
     paintBadges();
-    if (state.view === 'mistakes') renderMistakes();
-  }
-
-  function renderBsm() {
-    var list = bsmList();
-    if (!list.length) return;
-    var i = clamp(state.cur.bsm || 0, 0, list.length - 1);
-    state.cur.bsm = i;
-    var q = list[i];
-    var chosen = state.answers[q.id];
-    el.bChip.textContent = 'Q' + q.i;
-    el.bSec.textContent = SEC_NAME[q.sec] || '';
-    el.bText.textContent = q.q;
-    el.bsmSummary.textContent = list.length + ' سؤال إجابته الصح مش أطول اختيار. البصمة تظهر بعد ما تجاوب.';
-    optionButtons(el.bOptions, q, chosen, function (k) { pick(q, k); });
-    if (chosen === undefined) {
-      el.bFeedback.textContent = '';
-      el.bStudy.hidden = true;
-    } else {
-      el.bFeedback.textContent = chosen === q.a ? 'صح' : 'غلط — الصح: ' + q.o[q.a];
-      el.bFeedback.className = 'feedback ' + (chosen === q.a ? 'ok' : 'no');
-      el.bBasma.textContent = q.bs;
-      el.bStudy.hidden = false;
-    }
-    paintProgress();
   }
 
   function renderMistakes() {
@@ -4442,16 +4255,10 @@ window.APP_DATA = {
       state.cur.quiz = clamp((state.cur.quiz || 0) + d, 0, list.length - 1);
       save();
       renderQuiz();
-    } else if (state.view === 'bsm') {
-      var bl = bsmList();
-      state.cur.bsm = clamp((state.cur.bsm || 0) + d, 0, bl.length - 1);
-      save();
-      renderBsm();
     }
   }
 
   el.tabQuiz.addEventListener('click', function () { setView('quiz'); });
-  el.tabBsm.addEventListener('click', function () { setView('bsm'); });
   el.tabMistakes.addEventListener('click', function () { setView('mistakes'); });
   el.prevBtn.addEventListener('click', function () { step(-1); });
   el.nextBtn.addEventListener('click', function () { step(1); });
@@ -4462,7 +4269,7 @@ window.APP_DATA = {
   el.cancelClear.addEventListener('click', function () { el.clearModal.hidden = true; });
   el.confirmClear.addEventListener('click', function () {
     state.answers = {};
-    state.cur = { quiz: 0, bsm: 0 };
+    state.cur = { quiz: 0 };
     try { localStorage.removeItem(KEY); } catch (e) {}
     el.clearModal.hidden = true;
     toast('تم مسح البيانات');
